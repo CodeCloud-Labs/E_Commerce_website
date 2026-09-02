@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Premium Pullover Hoodie – THREDZ</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --cream: #faf8f5;
+      --warm-white: #ffffff;
+      --charcoal: #1a1a1a;
+      --soft-black: #2c2c2c;
+      --accent: #c8a96e;
+      --accent-light: rgba(200,169,110,0.12);
+      --blush: #f0e8dc;
+      --muted: #7a7a7a;
+      --border: #e8e2d9;
+      --badge-red: #e05c5c;
+      --green: #3d9970;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── TOP BAR ─── */
+    .top-bar {
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .top-bar span { color: var(--accent); }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--charcoal) !important;
+      letter-spacing: -0.02em;
+    }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--soft-black) !important;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--accent) !important; }
+    .navbar-icons a {
+      color: var(--charcoal);
+      font-size: 1.1rem;
+      margin-left: 18px;
+      position: relative;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    .navbar-icons a:hover { color: var(--accent); }
+    .cart-badge {
+      position: absolute;
+      top: -7px; right: -9px;
+      background: var(--badge-red);
+      color: #fff;
+      font-size: 0.6rem;
+      border-radius: 50%;
+      width: 17px; height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ─── BREADCRUMB ─── */
+    .breadcrumb-wrap {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--warm-white);
+    }
+    .breadcrumb {
+      margin: 0;
+      font-size: 0.8rem;
+    }
+    .breadcrumb-item a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .breadcrumb-item a:hover { color: var(--accent); }
+    .breadcrumb-item.active { color: var(--charcoal); font-weight: 500; }
+    .breadcrumb-item + .breadcrumb-item::before { color: var(--border); }
+
+    /* ─── PRODUCT SECTION ─── */
+    .product-section { padding: 48px 0 80px; }
+
+    /* ─── IMAGE GALLERY ─── */
+    .gallery-wrap { position: sticky; top: 90px; }
+
+    .main-image-box {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--blush);
+      aspect-ratio: 3/4;
+      cursor: zoom-in;
+    }
+    .main-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .main-image-box:hover img { transform: scale(1.04); }
+
+    .badge-overlay {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .badge-pill {
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .bp-hot { background: var(--charcoal); color: var(--accent); }
+    .bp-sale { background: var(--badge-red); color: #fff; }
+
+    .wishlist-btn-overlay {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+    .wishlist-btn-overlay:hover { background: var(--badge-red); color: #fff; }
+    .wishlist-btn-overlay.active { background: var(--badge-red); color: #fff; }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(6px);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .thumb-row::-webkit-scrollbar { height: 4px; }
+    .thumb-row::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .thumb-row::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+    .thumb {
+      flex-shrink: 0;
+      width: 78px;
+      height: 96px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--blush);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb.active { border-color: var(--accent); }
+    .thumb:hover { border-color: var(--charcoal); }
+
+    /* ─── PRODUCT INFO ─── */
+    .product-info { padding-left: 20px; }
+
+    .product-brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blush);
+      color: var(--accent);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    /* Rating Row */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .stars-filled { color: #f5a623; font-size: 0.9rem; }
+    .rating-num { font-weight: 700; font-size: 0.92rem; }
+    .rating-count { color: var(--muted); font-size: 0.85rem; }
+    .rating-divider { color: var(--border); }
+    .sold-count { font-size: 0.82rem; color: var(--green); font-weight: 600; }
+
+    /* Price Block */
+    .price-block {
+      background: var(--blush);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .price-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--charcoal);
+    }
+    .price-original {
+      font-size: 1.1rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-badge-off {
+      background: var(--badge-red);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .price-inclusive {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .emi-text {
+      font-size: 0.8rem;
+      color: var(--charcoal);
+      margin-top: 4px;
+    }
+    .emi-text span { color: var(--accent); font-weight: 600; }
+
+    /* Color Selector */
+    .selector-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+    .selected-val { color: var(--accent); font-weight: 700; }
+
+    .color-swatches { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+    .swatch {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+    .swatch.active { border-color: var(--accent); }
+    .swatch::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .swatch.active::after { border-color: var(--accent); }
+
+    /* Size Selector */
+    .size-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .size-btn {
+      min-width: 52px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--warm-white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .size-btn:hover { border-color: var(--charcoal); }
+    .size-btn.active { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+    .size-btn.out-stock { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
+    .size-guide-link {
+      font-size: 0.8rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 24px;
+    }
+    .size-guide-link:hover { text-decoration: underline; color: var(--accent); }
+
+    /* Qty + CTA */
+    .qty-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 40px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--charcoal);
+      transition: background 0.2s;
+    }
+    .qty-btn:hover { background: var(--blush); }
+    .qty-num {
+      width: 44px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      background: transparent;
+    }
+
+    .btn-cart {
+      flex: 1;
+      min-width: 180px;
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-cart:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,169,110,0.35); }
+
+    .btn-buy {
+      flex: 1;
+      min-width: 160px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-buy:hover { background: var(--accent-dark, #a8893e); transform: translateY(-2px); }
+
+    /* Offer Tags */
+    .offer-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .offer-tag {
+      background: var(--accent-light);
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .offer-tag i { color: var(--accent); }
+
+    /* Delivery Info */
+    .delivery-box {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .delivery-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .delivery-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .delivery-row:first-child { padding-top: 0; }
+    .del-icon { color: var(--accent); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+    .del-title { font-size: 0.88rem; font-weight: 600; }
+    .del-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Pincode Check */
+    .pin-check {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .pin-input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .pin-input:focus { border-color: var(--accent); }
+    .pin-check-btn {
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pin-check-btn:hover { background: var(--accent); }
+    .pin-result { font-size: 0.8rem; margin-top: 6px; }
+    .pin-ok { color: var(--green); }
+    .pin-err { color: var(--badge-red); }
+
+    /* Social Share */
+    .share-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .share-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    .share-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: none;
+    }
+    .share-btn:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+
+    /* ─── TABS SECTION ─── */
+    .tabs-section { padding: 60px 0; background: var(--warm-white); }
+
+    .custom-tabs { border-bottom: 2px solid var(--border); margin-bottom: 36px; }
+    .custom-tabs .nav-link {
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+      color: var(--muted) !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase !important;
+      padding: 12px 24px !important;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      margin-bottom: -2px !important;
+      border-radius: 0 !important;
+      background: none !important;
+    }
+    .custom-tabs .nav-link.active {
+      color: var(--charcoal) !important;
+      border-bottom-color: var(--accent) !important;
+    }
+    .custom-tabs .nav-link:hover { color: var(--charcoal) !important; }
+
+    /* Description Tab */
+    .desc-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .desc-feature:last-child { border-bottom: none; }
+    .desc-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .desc-feature-title { font-weight: 600; font-size: 0.92rem; margin-bottom: 3px; }
+    .desc-feature-text { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    .spec-table { width: 100%; border-collapse: collapse; }
+    .spec-table tr { border-bottom: 1px solid var(--border); }
+    .spec-table tr:last-child { border-bottom: none; }
+    .spec-table td { padding: 12px 8px; font-size: 0.88rem; }
+    .spec-table td:first-child { color: var(--muted); font-weight: 500; width: 40%; }
+    .spec-table td:last-child { font-weight: 600; color: var(--charcoal); }
+
+    /* Reviews Tab */
+    .review-summary {
+      background: var(--blush);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .big-rating {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    .rating-bar-row { display: flex; align-items: center; gap: 10px; margin: 4px 0; }
+    .rating-bar-label { font-size: 0.78rem; color: var(--muted); width: 20px; text-align: right; }
+    .rating-bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .rating-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+    .rating-bar-count { font-size: 0.75rem; color: var(--muted); width: 28px; }
+
+    .review-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .review-card:hover { border-color: var(--accent); }
+    .reviewer-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .verified-badge {
+      font-size: 0.72rem;
+      color: var(--green);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .review-text { font-size: 0.9rem; color: var(--soft-black); line-height: 1.75; }
+    .review-media img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .review-media img:hover { transform: scale(1.05); }
+    .review-helpful { font-size: 0.78rem; color: var(--muted); }
+    .helpful-btn {
+      border: 1px solid var(--border);
+      background: none;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .helpful-btn:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+
+    /* ─── RELATED PRODUCTS ─── */
+    .related-section { padding: 70px 0; }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .product-card {
+      background: var(--warm-white);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 260px;
+      background: var(--blush);
+    }
+    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-new { background: var(--charcoal); color: #fff; }
+    .badge-hot { background: var(--accent); color: #fff; }
+    .badge-sale { background: var(--badge-red); color: #fff; }
+    .product-actions {
+      position: absolute;
+      top: 12px; right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s;
+    }
+    .product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+    .action-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: var(--warm-white);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-size: 0.82rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+    .action-btn:hover { background: var(--charcoal); color: #fff; }
+    .product-body { padding: 16px; }
+    .product-brand-sm { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+    .product-name-sm { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+    .product-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .p-cur { font-size: 1rem; font-weight: 700; color: var(--charcoal); }
+    .p-old { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .p-off { font-size: 0.72rem; color: var(--badge-red); font-weight: 600; }
+    .btn-add-sm {
+      width: 100%;
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-add-sm:hover { background: var(--accent); }
+
+    /* ─── STICKY CTA (Mobile) ─── */
+    .sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--warm-white);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      z-index: 900;
+      box-shadow: 0 -8px 24px rgba(0,0,0,0.08);
+      gap: 12px;
+    }
+    .sticky-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.75);
+      padding: 50px 0 24px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .footer-brand span { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 40px;
+      padding-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pay-icon {
+      background: rgba(255,255,255,0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+    }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.87rem; transition: color 0.2s; }
+    footer ul li a:hover { color: var(--accent); }
+    .footer-heading { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 18px; font-weight: 600; }
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .social-icon:hover { background: var(--accent); color: #fff; }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up { opacity: 0; transform: translateY(22px); transition: all 0.55s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 991px) {
+      .product-info { padding-left: 0; margin-top: 32px; }
+      .gallery-wrap { position: static; }
+      .sticky-cta { display: flex; align-items: center; }
+    }
+    @media (max-width: 576px) {
+      .price-block { padding: 14px 16px; }
+      .price-main { font-size: 1.7rem; }
+      .btn-cart, .btn-buy { padding: 12px 18px; font-size: 0.88rem; }
+    }
+
+    /* ─── TRUST MICRO BADGES ─── */
+    .trust-micro-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-micro {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .trust-micro i { color: var(--accent); font-size: 0.85rem; }
+
+    /* ─── CART DRAWER ─── */
+    .cart-drawer-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+    .cart-drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0; right: 0;
+      width: 420px;
+      max-width: 100vw;
+      height: 100dvh;
+      background: var(--warm-white);
+      z-index: 1101;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 50px rgba(0,0,0,0.12);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cart-close-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .cart-close-btn:hover { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+
+    .ship-progress-wrap {
+      padding: 14px 24px;
+      background: var(--blush);
+      flex-shrink: 0;
+    }
+    .ship-progress-text { font-size: 0.82rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .ship-bar-track { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .ship-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.5s; }
+
+    .cart-items-wrap { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-items-wrap::-webkit-scrollbar { width: 4px; }
+    .cart-items-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.3s;
+    }
+    .cart-item.removing { opacity: 0; transform: translateX(30px); transition: all 0.3s; }
+    .cart-item-img {
+      width: 80px; height: 96px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--blush);
+      flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-brand { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .cart-item-name { font-weight: 700; font-size: 0.9rem; margin: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cart-item-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+    .cart-item-bottom { display: flex; align-items: center; gap: 10px; }
+    .cart-item-price { font-weight: 800; font-size: 0.95rem; flex: 1; }
+    .cart-qty-mini {
+      display: flex; align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cart-qty-mini button {
+      width: 28px; height: 28px;
+      border: none; background: none;
+      cursor: pointer; font-size: 1rem;
+      color: var(--charcoal);
+      transition: background 0.15s;
+    }
+    .cart-qty-mini button:hover { background: var(--blush); }
+    .cart-qty-mini span { width: 26px; text-align: center; font-weight: 700; font-size: 0.85rem; }
+    .cart-remove-btn {
+      border: none; background: none;
+      color: var(--muted); cursor: pointer;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+      padding: 4px;
+    }
+    .cart-remove-btn:hover { color: var(--badge-red); }
+
+    .coupon-row {
+      display: flex; gap: 10px;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .coupon-input {
+      flex: 1; border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 9px 14px;
+      font-size: 0.85rem; font-family: 'DM Sans',sans-serif;
+      outline: none; text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+    .coupon-input:focus { border-color: var(--accent); }
+    .coupon-btn {
+      background: var(--charcoal); color: #fff;
+      border: none; padding: 9px 18px;
+      border-radius: 10px; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .coupon-btn:hover { background: var(--accent); }
+    .coupon-msg { padding: 0 24px 8px; font-size: 0.78rem; }
+
+    .cart-summary { padding: 16px 24px 24px; flex-shrink: 0; border-top: 1px solid var(--border); }
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 8px; }
+    .total-row { font-weight: 800; font-size: 1.05rem; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 4px; margin-bottom: 14px; }
+    .checkout-btn {
+      width: 100%; background: var(--charcoal); color: #fff;
+      border: none; padding: 15px;
+      border-radius: 14px; font-size: 0.95rem;
+      font-weight: 700; cursor: pointer;
+      transition: all 0.25s; margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+    .checkout-btn:hover { background: var(--accent); }
+    .continue-btn {
+      width: 100%; background: none; color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 11px; border-radius: 14px;
+      font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      margin-bottom: 16px;
+    }
+    .continue-btn:hover { border-color: var(--charcoal); color: var(--charcoal); }
+    .cart-pay-icons {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .cart-pay-icons i { font-size: 1.4rem; color: var(--muted); }
+    .pay-chip {
+      background: var(--blush); padding: 2px 8px;
+      border-radius: 4px; font-size: 0.68rem;
+      font-weight: 700; color: var(--charcoal);
+    }
+
+    /* ─── NOTIFY ME MODAL ─── */
+    .notify-modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1200;
+      display: none;
+    }
+    .notify-modal-overlay.open { display: block; }
+    .notify-modal {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(0.9);
+      background: var(--warm-white);
+      border-radius: 24px;
+      padding: 40px 36px;
+      z-index: 1201;
+      width: 420px;
+      max-width: 92vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+    }
+    .notify-modal.open { opacity: 1; pointer-events: all; transform: translate(-50%,-50%) scale(1); }
+    .notify-close {
+      position: absolute; top: 16px; right: 20px;
+      border: none; background: none;
+      font-size: 1.2rem; cursor: pointer; color: var(--muted);
+    }
+    .notify-input {
+      width: 100%; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 16px;
+      font-size: 0.9rem; font-family: 'DM Sans',sans-serif;
+      outline: none; margin-bottom: 10px;
+      transition: border-color 0.2s;
+    }
+    .notify-input:focus { border-color: var(--accent); }
+    .notify-submit-btn {
+      width: 100%; background: var(--charcoal);
+      color: #fff; border: none;
+      padding: 13px; border-radius: 12px;
+      font-size: 0.92rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+      margin-top: 4px;
+    }
+    .notify-submit-btn:hover { background: var(--accent); }
+    .notify-result { font-size: 0.82rem; margin-top: 12px; }
+
+    /* ─── Q&A SECTION ─── */
+    .qa-section { padding: 70px 0; background: var(--cream); }
+
+    .ask-box {
+      background: var(--warm-white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 30px;
+    }
+    .ask-box-title { font-weight: 700; font-size: 1rem; margin-bottom: 14px; }
+    .ask-textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-family: 'DM Sans', sans-serif;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+    .ask-textarea:focus { border-color: var(--accent); }
+    .ask-submit-btn {
+      background: var(--charcoal); color: #fff;
+      border: none; padding: 11px 26px;
+      border-radius: 10px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .ask-submit-btn:hover { background: var(--accent); }
+    .ask-result { font-size: 0.8rem; margin-top: 10px; color: var(--green); }
+
+    .qa-list { display: flex; flex-direction: column; gap: 0; }
+    .qa-item {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+    .qa-item:hover { border-color: var(--accent); }
+    .qa-question { display: flex; gap: 12px; margin-bottom: 16px; }
+    .qa-q-icon { color: var(--accent); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+    .qa-q-text { font-weight: 600; font-size: 0.92rem; line-height: 1.5; }
+    .qa-meta { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .qa-answer {
+      display: flex; gap: 12px;
+      background: var(--blush);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .qa-a-icon { color: var(--green); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+    .qa-a-label { font-weight: 700; font-size: 0.78rem; color: var(--green); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .qa-a-text { font-size: 0.87rem; color: var(--soft-black); line-height: 1.7; }
+
+    /* ─── RECENTLY VIEWED ─── */
+    .recently-section { padding: 60px 0; background: var(--warm-white); }
+    .recently-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .recently-scroll::-webkit-scrollbar { height: 4px; }
+    .recently-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+    .recently-card {
+      flex-shrink: 0;
+      width: 150px;
+      cursor: pointer;
+    }
+    .recently-img-wrap {
+      position: relative;
+      width: 150px; height: 180px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--blush);
+      margin-bottom: 10px;
+    }
+    .recently-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .recently-card:hover .recently-img-wrap img { transform: scale(1.06); }
+    .recently-active-dot {
+      position: absolute;
+      top: 10px; right: 10px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fff;
+    }
+    .recently-name { font-size: 0.82rem; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; line-height: 1.3; }
+    .recently-price { font-size: 0.85rem; font-weight: 800; color: var(--charcoal); }
+    .clear-history-btn {
+      border: 1.5px solid var(--border);
+      background: none; color: var(--muted);
+      padding: 7px 16px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .clear-history-btn:hover { border-color: var(--badge-red); color: var(--badge-red); }
+
+    /* ─── BACK TO TOP ─── */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px; right: 24px;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 800;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.3s;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .back-to-top.visible { opacity: 1; transform: translateY(0); }
+    .back-to-top:hover { background: var(--accent); }
+
+    /* ─── OUT-OF-STOCK NOTIFY trigger ─── */
+    .size-btn.out-stock { position: relative; }
+
+    /* ─── IMAGE Zoom transition ─── */
+    #mainImage { transition: opacity 0.2s; }
+
+    /* ─── TOAST NOTIFICATION ─── */
+    .toast-notification {
+      position: fixed;
+      bottom: 90px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--charcoal);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast-notification.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ─── RESPONSIVE EXTRAS ─── */
+    @media (max-width: 576px) {
+      .cart-drawer { width: 100vw; }
+      .trust-micro-row { gap: 8px; }
+      .trust-micro span { display: none; }
+    }
+
+    /* ─── IMAGE CROSSFADE ON THUMB CLICK ─── */
+    .main-image-box img.fading { opacity: 0; }
+
+    /* keep existing styles */
+    .zoom-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+    }
+    .zoom-modal.active { display: flex; }
+    .zoom-modal img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+    .zoom-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <i class="fa-solid fa-truck-fast me-2"></i>
+  FREE shipping on orders above <span>₹999</span> &nbsp;|&nbsp;
+  Use code <span>THREDZ15</span> for 15% off &nbsp;|&nbsp; COD available <i class="fa-solid fa-indian-rupee-sign ms-2"></i>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">THREDZ<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa-solid fa-bars" style="color:var(--charcoal)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">New In</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">T-Shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Shirts</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#" style="color:var(--accent)!important">Hoodies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Sale <span style="color:var(--badge-red)">🔥</span></a></li>
+      </ul>
+      <div class="navbar-icons d-flex align-items-center">
+        <a href="#"><i class="fa-regular fa-magnifying-glass"></i></a>
+        <a href="#"><i class="fa-regular fa-heart"></i></a>
+        <a href="#" style="position:relative">
+          <i class="fa-regular fa-bag-shopping"></i>
+          <span class="cart-badge">3</span>
+        </a>
+        <a href="#"><i class="fa-regular fa-circle-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-wrap">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+        <li class="breadcrumb-item"><a href="#">Hoodies</a></li>
+        <li class="breadcrumb-item active">Premium Pullover Hoodie</li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<!-- PRODUCT SECTION -->
+<section class="product-section">
+  <div class="container">
+    <div class="row">
+
+      <!-- LEFT: GALLERY -->
+      <div class="col-lg-6">
+        <div class="gallery-wrap fade-up">
+          <!-- Main Image -->
+          <div class="main-image-box" id="mainImageBox" onclick="openZoom(this)">
+            <img id="mainImage" src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=85" alt="Premium Pullover Hoodie"/>
+            <div class="badge-overlay">
+              <span class="badge-pill bp-hot"><i class="fa-solid fa-fire me-1"></i>Bestseller</span>
+              <span class="badge-pill bp-sale">24% Off</span>
+            </div>
+            <button class="wishlist-btn-overlay" id="wishlistBtn" onclick="event.stopPropagation();toggleWishlist(this)" title="Add to Wishlist">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+            <div class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to zoom</div>
+          </div>
+
+          <!-- Thumbnails -->
+          <div class="thumb-row">
+            <div class="thumb active" onclick="changeImage(this, 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=85')">
+              <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=85" alt="View 1"/>
+            </div>
+            <div class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=85')">
+              <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=200&q=70" alt="View 2"/>
+            </div>
+            <div class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=85')">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200&q=70" alt="View 3"/>
+            </div>
+            <div class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=800&q=85')">
+              <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=200&q=70" alt="View 4"/>
+            </div>
+            <div class="thumb" onclick="changeImage(this, 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=85')">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=200&q=70" alt="View 5"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PRODUCT INFO -->
+      <div class="col-lg-6">
+        <div class="product-info fade-up" style="transition-delay:0.1s">
+
+          <!-- Brand Tag -->
+          <div class="product-brand-tag">
+            <i class="fa-solid fa-gem"></i> Thredz Studio
+          </div>
+
+          <!-- Title -->
+          <h1 class="product-title">Premium Pullover<br>Hoodie — Midnight</h1>
+
+          <!-- Rating -->
+          <div class="rating-row">
+            <div class="stars-filled">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <span class="rating-num">4.8</span>
+            <span class="rating-count">(1,247 reviews)</span>
+            <span class="rating-divider">|</span>
+            <span class="sold-count"><i class="fa-solid fa-bag-shopping me-1"></i>3.2K sold</span>
+          </div>
+
+          <!-- Price -->
+          <div class="price-block">
+            <div>
+              <div class="d-flex align-items-center gap-3">
+                <span class="price-main">₹1,899</span>
+                <span class="price-original">₹2,499</span>
+                <span class="price-badge-off">Save ₹600</span>
+              </div>
+              <div class="price-inclusive">Inclusive of all taxes</div>
+              <div class="emi-text">Or pay <span>₹317/mo</span> with No-Cost EMI <a href="#" style="color:var(--accent);font-size:0.78rem"> View Plans</a></div>
+            </div>
+          </div>
+
+          <!-- Trust Micro-badges -->
+          <div class="trust-micro-row">
+            <div class="trust-micro"><i class="fa-solid fa-shield-halved"></i><span>100% Genuine</span></div>
+            <div class="trust-micro"><i class="fa-solid fa-rotate-left"></i><span>30-Day Returns</span></div>
+            <div class="trust-micro"><i class="fa-solid fa-truck-fast"></i><span>Fast Delivery</span></div>
+            <div class="trust-micro"><i class="fa-solid fa-indian-rupee-sign"></i><span>COD Available</span></div>
+          </div>
+
+          <!-- Offer Tags -->
+          <div class="offer-tags">
+            <span class="offer-tag"><i class="fa-solid fa-tag"></i> Use THREDZ15 → Extra 15% off</span>
+            <span class="offer-tag"><i class="fa-solid fa-credit-card"></i> 10% off with HDFC cards</span>
+            <span class="offer-tag"><i class="fa-brands fa-google-pay"></i> ₹50 off on GPay</span>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="mb-1">
+            <div class="selector-label">Colour: <span class="selected-val" id="colorLabel">Midnight Black</span></div>
+          </div>
+          <div class="color-swatches">
+            <div class="swatch active" style="background:#1a1a1a;" onclick="selectColor(this,'Midnight Black')" title="Midnight Black"></div>
+            <div class="swatch" style="background:#5e6672;" onclick="selectColor(this,'Storm Grey')" title="Storm Grey"></div>
+            <div class="swatch" style="background:#3d5a80;" onclick="selectColor(this,'Ocean Blue')" title="Ocean Blue"></div>
+            <div class="swatch" style="background:#8b4513;" onclick="selectColor(this,'Chestnut Brown')" title="Chestnut Brown"></div>
+            <div class="swatch" style="background:#f0e8dc;border:1.5px solid var(--border);" onclick="selectColor(this,'Oat Cream')" title="Oat Cream"></div>
+            <div class="swatch" style="background:#c8a96e;" onclick="selectColor(this,'Caramel Gold')" title="Caramel Gold"></div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="selector-label">Size: <span class="selected-val" id="sizeLabel">— Select a size</span></div>
+          <div class="size-grid" id="sizeGrid">
+            <button class="size-btn out-stock" disabled title="Out of Stock">XS</button>
+            <button class="size-btn" onclick="selectSize(this,'S')">S</button>
+            <button class="size-btn" onclick="selectSize(this,'M')">M</button>
+            <button class="size-btn active" onclick="selectSize(this,'L')">L</button>
+            <button class="size-btn" onclick="selectSize(this,'XL')">XL</button>
+            <button class="size-btn" onclick="selectSize(this,'XXL')">XXL</button>
+            <button class="size-btn out-stock" disabled title="Out of Stock">3XL</button>
+          </div>
+          <a href="#" class="size-guide-link mt-2">
+            <i class="fa-solid fa-ruler-horizontal"></i> View Size Guide & Measurements
+          </a>
+
+          <!-- Qty + CTA -->
+          <div class="qty-row">
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <input class="qty-num" id="qtyInput" type="text" value="1" readonly/>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-cart" id="cartBtn" onclick="addToCart(this)">
+              <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+            </button>
+          </div>
+          <div class="d-flex gap-3 mb-4">
+            <button class="btn-buy w-100" onclick="buyNow()">
+              <i class="fa-solid fa-bolt"></i> Buy Now
+            </button>
+          </div>
+
+          <!-- Delivery Box -->
+          <div class="delivery-box">
+            <div class="delivery-row">
+              <i class="fa-solid fa-truck-fast del-icon"></i>
+              <div>
+                <div class="del-title">Free Delivery</div>
+                <div class="del-sub">On orders above ₹999 · Estimated by <strong>Mon, 19 May</strong></div>
+              </div>
+            </div>
+            <div class="delivery-row">
+              <i class="fa-solid fa-rotate-left del-icon"></i>
+              <div>
+                <div class="del-title">30-Day Easy Returns</div>
+                <div class="del-sub">Free pickup from your doorstep — no questions asked</div>
+              </div>
+            </div>
+            <div class="delivery-row">
+              <i class="fa-solid fa-shield-halved del-icon"></i>
+              <div>
+                <div class="del-title">Authentic Product</div>
+                <div class="del-sub">100% genuine. Quality guaranteed by Thredz.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pincode Check -->
+          <div class="selector-label">Check Delivery Availability</div>
+          <div class="pin-check">
+            <input class="pin-input" id="pinInput" type="tel" maxlength="6" placeholder="Enter 6-digit pincode"/>
+            <button class="pin-check-btn" onclick="checkPin()">Check</button>
+          </div>
+          <div class="pin-result" id="pinResult"></div>
+
+          <!-- Share -->
+          <div class="share-row mt-4">
+            <span class="share-label">Share:</span>
+            <button class="share-btn" title="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+            <button class="share-btn" title="Share on Instagram"><i class="fa-brands fa-instagram"></i></button>
+            <button class="share-btn" title="Share on Twitter"><i class="fa-brands fa-twitter"></i></button>
+            <button class="share-btn" title="Copy Link"><i class="fa-regular fa-copy"></i></button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABS: Description / Specs / Reviews -->
+<section class="tabs-section">
+  <div class="container">
+    <ul class="nav custom-tabs" id="productTabs">
+      <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#desc">Description</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#specs">Specifications</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#reviews">Reviews <span style="color:var(--accent)">(1,247)</span></a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#care">Care Guide</a></li>
+    </ul>
+    <div class="tab-content">
+
+      <!-- DESCRIPTION -->
+      <div class="tab-pane fade show active" id="desc">
+        <div class="row">
+          <div class="col-lg-7">
+            <p style="font-size:0.95rem;color:var(--muted);line-height:1.85;margin-bottom:24px;">
+              The Thredz Premium Pullover Hoodie is engineered for those who refuse to compromise on either comfort or style. Crafted from a 380 GSM French Terry fabric blend, this hoodie delivers that perfect heavyweight warmth while remaining breathable enough for India's transitional weather.
+            </p>
+            <div>
+              <div class="desc-feature">
+                <div class="desc-icon"><i class="fa-solid fa-shirt"></i></div>
+                <div>
+                  <div class="desc-feature-title">380 GSM French Terry Fabric</div>
+                  <div class="desc-feature-text">Premium heavyweight cotton-polyester blend. Thick enough for Delhi winters, breathable enough for Bangalore evenings.</div>
+                </div>
+              </div>
+              <div class="desc-feature">
+                <div class="desc-icon"><i class="fa-solid fa-expand"></i></div>
+                <div>
+                  <div class="desc-feature-title">Relaxed Oversized Fit</div>
+                  <div class="desc-feature-text">Dropped shoulders and a longer hem — designed for that effortless streetwear silhouette. Pair it with joggers or denim.</div>
+                </div>
+              </div>
+              <div class="desc-feature">
+                <div class="desc-icon"><i class="fa-solid fa-palette"></i></div>
+                <div>
+                  <div class="desc-feature-title">Garment-Dyed Finish</div>
+                  <div class="desc-feature-text">Each piece is dyed after assembly for a rich, lived-in colour with subtle vintage character that gets better with every wash.</div>
+                </div>
+              </div>
+              <div class="desc-feature">
+                <div class="desc-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div>
+                  <div class="desc-feature-title">Sustainably Sourced Cotton</div>
+                  <div class="desc-feature-text">GOTS-certified organic cotton. No harmful chemicals, better for your skin and the planet.</div>
+                </div>
+              </div>
+              <div class="desc-feature">
+                <div class="desc-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                <div>
+                  <div class="desc-feature-title">Ethically Made in India</div>
+                  <div class="desc-feature-text">Manufactured at our Tirupur facility — fair wages, safe conditions, and proud to be 100% Made in India.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 mt-4 mt-lg-0">
+            <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80" alt="Product Detail" style="width:100%;border-radius:18px;object-fit:cover;height:380px;"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECIFICATIONS -->
+      <div class="tab-pane fade" id="specs">
+        <div class="row">
+          <div class="col-lg-6">
+            <table class="spec-table">
+              <tr><td>Fabric</td><td>80% Cotton, 20% Polyester</td></tr>
+              <tr><td>GSM</td><td>380 GSM (Heavyweight)</td></tr>
+              <tr><td>Fit Type</td><td>Relaxed / Oversized</td></tr>
+              <tr><td>Neck Type</td><td>Kangaroo Hood with Drawstring</td></tr>
+              <tr><td>Sleeve Type</td><td>Full Sleeves with Ribbed Cuffs</td></tr>
+              <tr><td>Closure</td><td>Pullover (No Zipper)</td></tr>
+              <tr><td>Pockets</td><td>1 Kangaroo Front Pocket</td></tr>
+              <tr><td>Hemline</td><td>Dropped / Longline</td></tr>
+              <tr><td>Finish</td><td>Garment Dyed, Pre-Washed</td></tr>
+              <tr><td>Certification</td><td>GOTS Organic Cotton</td></tr>
+              <tr><td>Origin</td><td>Made in India (Tirupur)</td></tr>
+              <tr><td>SKU</td><td>TZ-STD-HOODIE-MNB-L</td></tr>
+            </table>
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0">
+            <!-- Size Chart -->
+            <div style="background:var(--blush);border-radius:16px;padding:24px;">
+              <div style="font-weight:700;margin-bottom:16px;font-size:0.95rem;">📏 Size Chart (in inches)</div>
+              <table class="spec-table" style="font-size:0.82rem;">
+                <tr style="background:var(--charcoal);color:#fff;">
+                  <td style="color:#fff;font-weight:700;padding:10px 8px;">Size</td>
+                  <td style="color:#fff;font-weight:700;">Chest</td>
+                  <td style="color:#fff;font-weight:700;">Shoulder</td>
+                  <td style="color:#fff;font-weight:700;">Length</td>
+                </tr>
+                <tr><td>S</td><td>40"</td><td>18"</td><td>26"</td></tr>
+                <tr><td>M</td><td>42"</td><td>19"</td><td>27"</td></tr>
+                <tr style="background:rgba(200,169,110,0.12);"><td><strong>L ✓</strong></td><td><strong>44"</strong></td><td><strong>20"</strong></td><td><strong>28"</strong></td></tr>
+                <tr><td>XL</td><td>46"</td><td>21"</td><td>29"</td></tr>
+                <tr><td>XXL</td><td>48"</td><td>22"</td><td>30"</td></tr>
+              </table>
+              <p style="font-size:0.75rem;color:var(--muted);margin-top:12px;"><i class="fa-solid fa-circle-info me-1" style="color:var(--accent)"></i>Model is 6'0" and wears size L. This is an oversized fit — size down for a regular look.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div class="tab-pane fade" id="reviews">
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="review-summary">
+              <div class="big-rating">4.8</div>
+              <div class="stars-filled mt-2 mb-1" style="font-size:1.1rem;">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:20px;">Based on 1,247 reviews</div>
+              <div class="text-start">
+                <div class="rating-bar-row"><span class="rating-bar-label">5</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:78%"></div></div><span class="rating-bar-count">971</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">4</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:14%"></div></div><span class="rating-bar-count">175</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">3</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:5%"></div></div><span class="rating-bar-count">62</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">2</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%"></div></div><span class="rating-bar-count">25</span></div>
+                <div class="rating-bar-row"><span class="rating-bar-label">1</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:1%"></div></div><span class="rating-bar-count">14</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <!-- Review 1 -->
+            <div class="review-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=70" class="reviewer-avatar" alt="Reviewer"/>
+                  <div>
+                    <div style="font-weight:700;font-size:0.92rem;">Arjun Mehta</div>
+                    <div style="font-size:0.75rem;color:var(--muted)"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Hyderabad · 2 weeks ago</div>
+                  </div>
+                </div>
+                <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              </div>
+              <div class="stars-filled mb-2"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div style="font-weight:600;margin-bottom:8px;">Absolutely worth every rupee!</div>
+              <p class="review-text">I was skeptical about ordering a ₹1,899 hoodie online but this exceeded all my expectations. The fabric is incredibly thick and soft — not that cheap fleece you find elsewhere. The garment dye gives it this amazing vintage feel. I wear L normally and got L here, fits perfectly oversized.</p>
+              <div class="review-media d-flex gap-2 mt-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=150&q=70" alt="Customer photo"/>
+                <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=150&q=70" alt="Customer photo"/>
+              </div>
+              <div class="d-flex align-items-center gap-3 review-helpful">
+                <span>Helpful?</span>
+                <button class="helpful-btn"><i class="fa-regular fa-thumbs-up me-1"></i>Yes (48)</button>
+                <button class="helpful-btn">No (2)</button>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=70" class="reviewer-avatar" alt="Reviewer"/>
+                  <div>
+                    <div style="font-weight:700;font-size:0.92rem;">Priya Sharma</div>
+                    <div style="font-size:0.75rem;color:var(--muted)"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Mumbai · 1 month ago</div>
+                  </div>
+                </div>
+                <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              </div>
+              <div class="stars-filled mb-2"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div style="font-weight:600;margin-bottom:8px;">My favourite piece of clothing now</div>
+              <p class="review-text">Ordered the Oat Cream colour and I'm obsessed. It's soft, roomy, and the quality is miles ahead of what you'd get at a mall for the same price. Packaging was premium too — came in a proper box with tissue paper. 10/10 would recommend to everyone.</p>
+              <div class="d-flex align-items-center gap-3 review-helpful mt-3">
+                <span>Helpful?</span>
+                <button class="helpful-btn"><i class="fa-regular fa-thumbs-up me-1"></i>Yes (31)</button>
+                <button class="helpful-btn">No (1)</button>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=70" class="reviewer-avatar" alt="Reviewer"/>
+                  <div>
+                    <div style="font-weight:700;font-size:0.92rem;">Rahul Verma</div>
+                    <div style="font-size:0.75rem;color:var(--muted)"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Delhi · 3 weeks ago</div>
+                  </div>
+                </div>
+                <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
+              </div>
+              <div class="stars-filled mb-2"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+              <div style="font-weight:600;margin-bottom:8px;">Great hoodie, slightly slow delivery</div>
+              <p class="review-text">The hoodie itself is fantastic — I got the Storm Grey and it looks really premium. The 380 GSM weight is perfect for Delhi winters. Only giving 4 stars because delivery took 5 days instead of the estimated 3. But the product quality? Absolutely stellar.</p>
+              <div class="d-flex align-items-center gap-3 review-helpful mt-3">
+                <span>Helpful?</span>
+                <button class="helpful-btn"><i class="fa-regular fa-thumbs-up me-1"></i>Yes (19)</button>
+                <button class="helpful-btn">No (0)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARE GUIDE -->
+      <div class="tab-pane fade" id="care">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="desc-feature">
+              <div class="desc-icon"><i class="fa-solid fa-temperature-low"></i></div>
+              <div>
+                <div class="desc-feature-title">Machine Wash Cold (30°C)</div>
+                <div class="desc-feature-text">Use cold water with a gentle cycle to preserve colour and fabric integrity. Hot water causes shrinkage and colour fade.</div>
+              </div>
+            </div>
+            <div class="desc-feature">
+              <div class="desc-icon"><i class="fa-solid fa-rotate-left"></i></div>
+              <div>
+                <div class="desc-feature-title">Wash Inside Out</div>
+                <div class="desc-feature-text">Always turn the hoodie inside out before washing to protect the outer garment-dyed surface from friction and fading.</div>
+              </div>
+            </div>
+            <div class="desc-feature">
+              <div class="desc-icon"><i class="fa-solid fa-wind"></i></div>
+              <div>
+                <div class="desc-feature-title">Air Dry in Shade</div>
+                <div class="desc-feature-text">Lay flat or hang dry in shade. Avoid direct sunlight which can cause uneven fading. Do not tumble dry — it causes shrinkage.</div>
+              </div>
+            </div>
+            <div class="desc-feature">
+              <div class="desc-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+              <div>
+                <div class="desc-feature-title">Low Iron if Needed</div>
+                <div class="desc-feature-text">Iron on low heat if required. Avoid ironing directly over prints or embroidery. Use a pressing cloth for best results.</div>
+              </div>
+            </div>
+            <div class="desc-feature">
+              <div class="desc-icon"><i class="fa-solid fa-ban"></i></div>
+              <div>
+                <div class="desc-feature-title">Do Not Bleach</div>
+                <div class="desc-feature-text">Bleach destroys the garment-dyed finish and weakens the cotton fibres. Use colour-safe detergents only.</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mt-4 mt-lg-0 text-center">
+            <div style="background:var(--blush);border-radius:20px;padding:36px;">
+              <div style="font-size:3rem;margin-bottom:16px;">🧺</div>
+              <h4 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:10px;">Pro Tip</h4>
+              <p style="font-size:0.88rem;color:var(--muted);line-height:1.8;">The slight colour variation you may notice after the first wash is intentional — it's the garment-dyed finish settling. Your hoodie will look even better with age.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RELATED PRODUCTS -->
+<section class="related-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 fade-up">
+      <div>
+        <div class="section-label">You Might Also Like</div>
+        <h2 class="section-title">Complete the <em style="font-style:italic;color:var(--accent)">Look</em></h2>
+      </div>
+      <a href="#" style="font-size:0.85rem;font-weight:600;color:var(--charcoal);text-decoration:none;display:flex;align-items:center;gap:6px;" class="d-none d-md-flex">
+        View All <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card fade-up">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80" alt="Tee"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand-sm">Thredz Essentials</div>
+            <div class="product-name-sm">Classic Oversized Tee</div>
+            <div class="product-price-row"><span class="p-cur">₹799</span><span class="p-old">₹1,199</span><span class="p-off">33% off</span></div>
+            <button class="btn-add-sm"><i class="fa-solid fa-bag-shopping me-1"></i> Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card fade-up" style="transition-delay:0.1s">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500&q=80" alt="Shirt"/>
+            <span class="product-badge badge-hot">Hot</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand-sm">Thredz Formals</div>
+            <div class="product-name-sm">Linen Casual Shirt</div>
+            <div class="product-price-row"><span class="p-cur">₹1,299</span><span class="p-old">₹1,899</span><span class="p-off">32% off</span></div>
+            <button class="btn-add-sm"><i class="fa-solid fa-bag-shopping me-1"></i> Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card fade-up" style="transition-delay:0.2s">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80" alt="Graphic Tee"/>
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand-sm">Thredz Graphics</div>
+            <div class="product-name-sm">Vintage Graphic Tee</div>
+            <div class="product-price-row"><span class="p-cur">₹699</span><span class="p-old">₹999</span><span class="p-off">30% off</span></div>
+            <button class="btn-add-sm"><i class="fa-solid fa-bag-shopping me-1"></i> Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card fade-up" style="transition-delay:0.3s">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=500&q=80" alt="Crew"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand-sm">Thredz Studio</div>
+            <div class="product-name-sm">Crew Neck Sweatshirt</div>
+            <div class="product-price-row"><span class="p-cur">₹1,399</span><span class="p-old">₹1,999</span><span class="p-off">30% off</span></div>
+            <button class="btn-add-sm"><i class="fa-solid fa-bag-shopping me-1"></i> Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENTLY VIEWED -->
+<section class="recently-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4 fade-up">
+      <div>
+        <div class="section-label">Your History</div>
+        <h2 class="section-title">Recently <em style="font-style:italic;color:var(--accent)">Viewed</em></h2>
+      </div>
+      <button class="clear-history-btn" onclick="clearHistory()"><i class="fa-solid fa-clock-rotate-left me-1"></i> Clear History</button>
+    </div>
+    <div class="recently-scroll fade-up" id="recentlyViewed">
+      <div class="recently-card">
+        <div class="recently-img-wrap"><img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=300&q=70" alt="Hoodie"/><span class="recently-active-dot"></span></div>
+        <div class="recently-name">Premium Pullover Hoodie</div>
+        <div class="recently-price">₹1,899</div>
+      </div>
+      <div class="recently-card">
+        <div class="recently-img-wrap"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=70" alt="Tee"/></div>
+        <div class="recently-name">Classic Oversized Tee</div>
+        <div class="recently-price">₹799</div>
+      </div>
+      <div class="recently-card">
+        <div class="recently-img-wrap"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=300&q=70" alt="Shirt"/></div>
+        <div class="recently-name">Linen Casual Shirt</div>
+        <div class="recently-price">₹1,299</div>
+      </div>
+      <div class="recently-card">
+        <div class="recently-img-wrap"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&q=70" alt="Graphic Tee"/></div>
+        <div class="recently-name">Vintage Graphic Tee</div>
+        <div class="recently-price">₹699</div>
+      </div>
+      <div class="recently-card">
+        <div class="recently-img-wrap"><img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=300&q=70" alt="Crew"/></div>
+        <div class="recently-name">Crew Neck Sweatshirt</div>
+        <div class="recently-price">₹1,399</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  Q&A SECTION -->
+<section class="qa-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5 fade-up">
+          <div class="section-label">Got Questions?</div>
+          <h2 class="section-title">Customer <em style="font-style:italic;color:var(--accent)">Q&A</em></h2>
+          <p style="color:var(--muted);font-size:0.9rem;margin-top:8px;">Real answers from verified buyers and our team</p>
+        </div>
+
+        <!-- Ask a Question -->
+        <div class="ask-box fade-up">
+          <div class="ask-box-title"><i class="fa-regular fa-circle-question me-2" style="color:var(--accent)"></i>Ask a Question</div>
+          <textarea class="ask-textarea" id="askInput" placeholder="e.g. Does this hoodie shrink after washing? What size should I pick for a 42" chest?"></textarea>
+          <button class="ask-submit-btn" onclick="submitQuestion()"><i class="fa-solid fa-paper-plane me-2"></i>Submit Question</button>
+          <div class="ask-result" id="askResult"></div>
+        </div>
+
+        <!-- Q&A List -->
+        <div class="qa-list fade-up">
+
+          <div class="qa-item">
+            <div class="qa-question">
+              <i class="fa-solid fa-circle-question qa-q-icon"></i>
+              <div>
+                <div class="qa-q-text">Does this hoodie shrink after washing? I usually buy XL for a regular fit.</div>
+                <div class="qa-meta"><i class="fa-solid fa-user-circle me-1"></i>Karan T. · Delhi</div>
+              </div>
+            </div>
+            <div class="qa-answer">
+              <i class="fa-solid fa-circle-check qa-a-icon"></i>
+              <div>
+                <div class="qa-a-label">Thredz Team</div>
+                <div class="qa-a-text">Hi Karan! Our hoodies are pre-washed and pre-shrunk, so minimal shrinkage after washing (less than 1%). For a regular fit at 42" chest, L is perfect. XL will give you an extra oversized look. Hope that helps!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-question">
+              <i class="fa-solid fa-circle-question qa-q-icon"></i>
+              <div>
+                <div class="qa-q-text">Is the fabric good for summer or only winters? I'm in Bangalore.</div>
+                <div class="qa-meta"><i class="fa-solid fa-user-circle me-1"></i>Sneha R. · Bangalore</div>
+              </div>
+            </div>
+            <div class="qa-answer">
+              <i class="fa-solid fa-circle-check qa-a-icon"></i>
+              <div>
+                <div class="qa-a-label">Verified Buyer · Priya M.</div>
+                <div class="qa-a-text">I'm also in Bangalore and wear this during evenings and AC offices — it's perfect! The 380 GSM feels warm but not sweaty. Wouldn't recommend for peak Indian summer outdoors though. Great for October–March in Bangalore!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-question">
+              <i class="fa-solid fa-circle-question qa-q-icon"></i>
+              <div>
+                <div class="qa-q-text">Can I return if the colour looks different from the pictures?</div>
+                <div class="qa-meta"><i class="fa-solid fa-user-circle me-1"></i>Rohan K. · Mumbai</div>
+              </div>
+            </div>
+            <div class="qa-answer">
+              <i class="fa-solid fa-circle-check qa-a-icon"></i>
+              <div>
+                <div class="qa-a-label">Thredz Team</div>
+                <div class="qa-a-text">Absolutely, Rohan! We have a no-questions-asked 30-day return policy. Since this is garment-dyed, there can be slight natural variations between pieces — that's what makes each hoodie unique. But if you're unhappy, we'll pick it up for free and process a full refund within 3–5 business days.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">THREDZ<span>.</span></div>
+        <p style="font-size:0.87rem;line-height:1.8;">Premium shirts, t-shirts and hoodies for the modern Indian. Crafted with care. Delivered with love.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul>
+          <li><a href="#">T-Shirts</a></li>
+          <li><a href="#">Shirts</a></li>
+          <li><a href="#">Hoodies</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-phone me-2" style="color:var(--accent)"></i>1800-123-4567</a></li>
+          <li><a href="#"><i class="fa-solid fa-envelope me-2" style="color:var(--accent)"></i>hello@thredz.in</a></li>
+          <li><a href="#"><i class="fa-brands fa-whatsapp me-2" style="color:var(--accent)"></i>WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Thredz. Made with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> in India.</span>
+      <div class="d-flex gap-2">
+        <span class="pay-icon">UPI</span><span class="pay-icon">Visa</span>
+        <span class="pay-icon">MC</span><span class="pay-icon">COD</span><span class="pay-icon">EMI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div>
+    <div class="sticky-price">₹1,899</div>
+    <div style="font-size:0.72rem;color:var(--muted);">Size: <span id="stickySize" style="color:var(--charcoal);font-weight:600">L</span></div>
+  </div>
+  <button class="btn-cart" style="flex:1" onclick="addToCart(this)"><i class="fa-solid fa-bag-shopping"></i> Add to Bag</button>
+  <button class="btn-buy" style="flex:none;padding:14px 20px;" onclick="buyNow()"><i class="fa-solid fa-bolt"></i></button>
+</div>
+
+<!-- ZOOM MODAL -->
+<div class="zoom-modal" id="zoomModal">
+  <button class="zoom-close" onclick="closeZoom()"><i class="fa-solid fa-xmark"></i></button>
+  <img id="zoomedImg" src="" alt="Zoomed"/>
+</div>
+
+<!-- CART DRAWER-->
+<div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;">Your Bag</div>
+      <div style="font-size:0.78rem;color:var(--muted);" id="cartItemCount">3 items</div>
+    </div>
+    <button class="cart-close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Free shipping progress -->
+  <div class="ship-progress-wrap">
+    <div class="ship-progress-text">
+      <i class="fa-solid fa-truck-fast" style="color:var(--accent)"></i>
+      <span>Add <strong>₹301 more</strong> for FREE shipping!</span>
+    </div>
+    <div class="ship-bar-track"><div class="ship-bar-fill" style="width:70%"></div></div>
+  </div>
+
+  <div class="cart-items-wrap" id="cartItemsWrap">
+    <!-- Cart Item 1 -->
+    <div class="cart-item" id="ci-1">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=200&q=70" alt="Hoodie" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Studio</div>
+        <div class="cart-item-name">Premium Pullover Hoodie</div>
+        <div class="cart-item-meta">Midnight Black · Size L</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹1,899</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-1',-1)">−</button>
+            <span id="cq-ci-1">1</span>
+            <button onclick="cartQty('ci-1',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-1')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Cart Item 2 -->
+    <div class="cart-item" id="ci-2">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&q=70" alt="Tee" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Essentials</div>
+        <div class="cart-item-name">Classic Oversized Tee</div>
+        <div class="cart-item-meta">White · Size M</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹799</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-2',-1)">−</button>
+            <span id="cq-ci-2">2</span>
+            <button onclick="cartQty('ci-2',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-2')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Cart Item 3 -->
+    <div class="cart-item" id="ci-3">
+      <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=200&q=70" alt="Shirt" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Formals</div>
+        <div class="cart-item-name">Linen Casual Shirt</div>
+        <div class="cart-item-meta">Sage Green · Size L</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹1,299</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-3',-1)">−</button>
+            <span id="cq-ci-3">1</span>
+            <button onclick="cartQty('ci-3',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-3')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon -->
+  <div class="coupon-row">
+    <input class="coupon-input" id="couponInput" type="text" placeholder="Enter coupon code…"/>
+    <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+  </div>
+  <div class="coupon-msg" id="couponMsg"></div>
+
+  <!-- Order Summary -->
+  <div class="cart-summary">
+    <div class="summary-row"><span>Subtotal (4 items)</span><span>₹3,997</span></div>
+    <div class="summary-row"><span>Discount (THREDZ15)</span><span id="discountRow" style="color:var(--green)">–</span></div>
+    <div class="summary-row"><span>Delivery</span><span style="color:var(--green)">FREE</span></div>
+    <div class="summary-row total-row"><span>Total</span><span id="cartTotal">₹3,997</span></div>
+    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:16px;">Inclusive of all taxes · Prices in INR</div>
+    <button class="checkout-btn">
+      <i class="fa-solid fa-lock me-2"></i>Proceed to Checkout
+    </button>
+    <button class="continue-btn" onclick="closeCart()">Continue Shopping</button>
+
+    <!-- Payment icons -->
+    <div class="cart-pay-icons">
+      <span>We accept:</span>
+      <i class="fa-brands fa-cc-visa" title="Visa"></i>
+      <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+      <i class="fa-brands fa-google-pay" title="Google Pay"></i>
+      <i class="fa-brands fa-apple-pay" title="Apple Pay"></i>
+      <span class="pay-chip">UPI</span>
+      <span class="pay-chip">COD</span>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFY ME MODAL (Out of Stock) -->
+<div class="notify-modal-overlay" id="notifyOverlay" onclick="closeNotify()"></div>
+<div class="notify-modal" id="notifyModal">
+  <button class="notify-close" onclick="closeNotify()"><i class="fa-solid fa-xmark"></i></button>
+  <div style="font-size:2.5rem;margin-bottom:12px;">🔔</div>
+  <h4 style="font-family:'Playfair Display',serif;font-weight:800;margin-bottom:8px;">Notify Me When Available</h4>
+  <p style="font-size:0.87rem;color:var(--muted);margin-bottom:20px;">Size <strong id="notifySize"></strong> is currently out of stock. Drop your email and we'll ping you the moment it's back!</p>
+  <input class="notify-input" id="notifyEmail" type="email" placeholder="your@email.com"/>
+  <input class="notify-input" id="notifyPhone" type="tel" placeholder="Mobile number (optional)"/>
+  <button class="notify-submit-btn" onclick="submitNotify()"><i class="fa-solid fa-bell me-2"></i>Notify Me</button>
+  <div class="notify-result" id="notifyResult"></div>
+</div>
+
+<!--  BACK TO TOP BUTTON -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── Cart Drawer ──
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Wire cart icon to open drawer
+  document.querySelectorAll('.navbar-icons a').forEach(a => {
+    if (a.querySelector('.fa-bag-shopping')) {
+      a.addEventListener('click', e => { e.preventDefault(); openCart(); });
+    }
+  });
+
+  // Cart qty
+  const cartQtys = { 'ci-1': 1, 'ci-2': 2, 'ci-3': 1 };
+  const cartPrices = { 'ci-1': 1899, 'ci-2': 799, 'ci-3': 1299 };
+  function cartQty(id, delta) {
+    cartQtys[id] = Math.max(1, cartQtys[id] + delta);
+    document.getElementById('cq-' + id).textContent = cartQtys[id];
+    updateCartTotal();
+  }
+  function removeCartItem(id) {
+    const el = document.getElementById(id);
+    el.classList.add('removing');
+    setTimeout(() => {
+      el.remove();
+      delete cartQtys[id];
+      delete cartPrices[id];
+      updateCartTotal();
+      updateCartCount();
+    }, 300);
+  }
+  function updateCartTotal() {
+    let total = 0;
+    for (const id in cartQtys) total += cartQtys[id] * cartPrices[id];
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    // update shipping bar
+    const pct = Math.min(100, Math.round((total / 4298) * 100));
+    document.querySelector('.ship-bar-fill').style.width = pct + '%';
+    const remaining = Math.max(0, 4298 - total); // threshold example
+    document.querySelector('.ship-progress-text span').innerHTML =
+      remaining > 0 ? `Add <strong>₹${remaining} more</strong> for FREE shipping!` :
+      `<strong style="color:var(--green)">🎉 You've unlocked FREE shipping!</strong>`;
+  }
+  function updateCartCount() {
+    const count = Object.keys(cartQtys).length;
+    document.getElementById('cartItemCount').textContent = count + (count === 1 ? ' item' : ' items');
+    document.querySelector('.cart-badge').textContent = count;
+  }
+
+  // Coupon
+  function applyCoupon() {
+    const code = document.getElementById('couponInput').value.trim().toUpperCase();
+    const msg = document.getElementById('couponMsg');
+    const discRow = document.getElementById('discountRow');
+    if (code === 'THREDZ15') {
+      msg.innerHTML = '<span style="color:var(--green)"><i class="fa-solid fa-circle-check me-1"></i>Coupon applied! 15% off your order.</span>';
+      discRow.textContent = '–₹600';
+      document.getElementById('cartTotal').textContent = '₹3,397';
+    } else if (code === '') {
+      msg.innerHTML = '<span style="color:var(--badge-red)">Please enter a coupon code.</span>';
+    } else {
+      msg.innerHTML = '<span style="color:var(--badge-red)"><i class="fa-solid fa-circle-xmark me-1"></i>Invalid coupon code. Try THREDZ15.</span>';
+    }
+  }
+
+  // ── Override addToCart to open drawer ──
+  const _origAddToCart = addToCart;
+  function addToCart(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
+    btn.style.background = '#3d9970';
+    showToast('🛍️ Added to your bag!');
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+      openCart();
+    }, 900);
+  }
+
+  // ── Toast ──
+  function showToast(msg) {
+    let t = document.getElementById('globalToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'globalToast';
+      t.className = 'toast-notification';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // ── Notify Me Modal ──
+  function openNotify(size) {
+    document.getElementById('notifySize').textContent = size;
+    document.getElementById('notifyOverlay').classList.add('open');
+    document.getElementById('notifyModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNotify() {
+    document.getElementById('notifyOverlay').classList.remove('open');
+    document.getElementById('notifyModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function submitNotify() {
+    const email = document.getElementById('notifyEmail').value.trim();
+    const res = document.getElementById('notifyResult');
+    if (!email || !email.includes('@')) {
+      res.innerHTML = '<span style="color:var(--badge-red)">Please enter a valid email address.</span>';
+      return;
+    }
+    res.innerHTML = '<span style="color:var(--green)"><i class="fa-solid fa-circle-check me-1"></i>You\'re on the list! We\'ll notify you as soon as it\'s back in stock.</span>';
+    setTimeout(closeNotify, 2200);
+  }
+
+  // Wire out-of-stock buttons to notify modal
+  document.querySelectorAll('.size-btn.out-stock').forEach(btn => {
+    btn.removeAttribute('disabled');
+    btn.style.cursor = 'pointer';
+    const sizeText = btn.textContent.trim();
+    btn.addEventListener('click', () => openNotify(sizeText));
+    btn.title = 'Click to get notified';
+  });
+
+  // ── Q&A Submit ──
+  function submitQuestion() {
+    const val = document.getElementById('askInput').value.trim();
+    const res = document.getElementById('askResult');
+    if (!val || val.length < 10) {
+      res.innerHTML = '<span style="color:var(--badge-red)">Please write a proper question (min 10 characters).</span>';
+      return;
+    }
+    res.innerHTML = '<span><i class="fa-solid fa-circle-check me-1" style="color:var(--green)"></i>Your question has been submitted! Our team will respond within 24 hours.</span>';
+    document.getElementById('askInput').value = '';
+  }
+
+  // ── Recently Viewed – Clear ──
+  function clearHistory() {
+    const wrap = document.getElementById('recentlyViewed');
+    wrap.style.opacity = '0';
+    wrap.style.transition = 'opacity 0.4s';
+    setTimeout(() => {
+      wrap.innerHTML = '<p style="color:var(--muted);font-size:0.88rem;padding:20px 0;">No recently viewed items.</p>';
+      wrap.style.opacity = '1';
+    }, 400);
+  }
+
+  // ── Image gallery crossfade ──
+  function changeImage(thumb, src) {
+    const img = document.getElementById('mainImage');
+    img.classList.add('fading');
+    setTimeout(() => {
+      img.src = src;
+      img.classList.remove('fading');
+    }, 200);
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+
+  // ── Back to top ──
+  const btt = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btt.classList.toggle('visible', window.scrollY > 600);
+  });
+
+  // ── Share buttons ──
+  document.querySelectorAll('.share-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast('🔗 Link copied to clipboard!');
+    });
+  });
+
+
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  fadeEls.forEach(el => obs.observe(el));
+
+  // ── Image Gallery ──
+  function changeImage(thumb, src) {
+    document.getElementById('mainImage').src = src;
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    thumb.classList.add('active');
+  }
+
+  // ── Zoom Modal ──
+  function openZoom(box) {
+    const src = document.getElementById('mainImage').src;
+    document.getElementById('zoomedImg').src = src;
+    document.getElementById('zoomModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeZoom() {
+    document.getElementById('zoomModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('zoomModal').addEventListener('click', function(e) {
+    if (e.target === this) closeZoom();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+
+  // ── Wishlist ──
+  function toggleWishlist(btn) {
+    btn.classList.toggle('active');
+    const icon = btn.querySelector('i');
+    if (btn.classList.contains('active')) {
+      icon.className = 'fa-solid fa-heart';
+    } else {
+      icon.className = 'fa-regular fa-heart';
+    }
+  }
+
+  // ── Color Selector ──
+  function selectColor(el, name) {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('colorLabel').textContent = name;
+  }
+
+  // ── Size Selector ──
+  let selectedSize = 'L';
+  function selectSize(btn, size) {
+    document.querySelectorAll('.size-btn:not(.out-stock)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedSize = size;
+    document.getElementById('sizeLabel').textContent = size;
+    document.getElementById('stickySize').textContent = size;
+  }
+
+  // ── Quantity ──
+  let qty = 1;
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(10, qty + delta));
+    document.getElementById('qtyInput').value = qty;
+  }
+
+  // ── Add to Cart ──
+  function addToCart(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-check"></i> Added!';
+    btn.style.background = '#3d9970';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = '';
+    }, 1800);
+  }
+
+  // ── Buy Now ──
+  function buyNow() {
+    const btn = document.querySelector('.btn-buy');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+    setTimeout(() => { btn.innerHTML = orig; }, 1500);
+  }
+
+  // ── Pincode Check ──
+  function checkPin() {
+    const pin = document.getElementById('pinInput').value.trim();
+    const result = document.getElementById('pinResult');
+    if (pin.length !== 6 || isNaN(pin)) {
+      result.innerHTML = '<span class="pin-err"><i class="fa-solid fa-circle-xmark me-1"></i>Please enter a valid 6-digit pincode.</span>';
+      return;
+    }
+    result.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Checking...';
+    setTimeout(() => {
+      result.innerHTML = `<span class="pin-ok"><i class="fa-solid fa-circle-check me-1"></i>Delivery available to <strong>${pin}</strong> — arrives by <strong>Mon, 19 May</strong>. Free shipping!</span>`;
+    }, 900);
+  }
+  document.getElementById('pinInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPin();
+  });
+
+  // ── Sticky CTA on mobile ──
+  const stickyCta = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    if (window.innerWidth < 992) {
+      stickyCta.style.display = window.scrollY > 500 ? 'flex' : 'none';
+    }
+  });
+</script>
+</body>
+</html>

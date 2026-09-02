@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STRYDE — Premium Fashion Store</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--white:#fff;--snow:#fafaf8;--cream:#f5f1ea;--linen:#ede8df;--fog:#e4dfd6;--stone:#c5bdb0;--caramel:#b8924a;--rust:#c0422a;--rust-lt:#f3ebe8;--ink:#1a1714;--ink60:rgba(26,23,20,.6);--ink30:rgba(26,23,20,.3);--ink10:rgba(26,23,20,.07);--shadow:0 2px 20px rgba(26,23,20,.07);--shadow-md:0 8px 40px rgba(26,23,20,.12)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--ink);overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--cream)}::-webkit-scrollbar-thumb{background:var(--caramel);border-radius:4px}
+
+    /* TYPOGRAPHY */
+    .lbl{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);display:inline-flex;align-items:center;gap:10px;margin-bottom:10px}
+    .lbl::before{content:'';width:26px;height:1.5px;background:var(--rust);display:inline-block}
+    .dtitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:.03em;line-height:.95;color:var(--ink)}
+
+    /* BUTTONS */
+    .btn-d{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:15px 34px;border-radius:2px;text-decoration:none;border:none;cursor:pointer;transition:all .25s}
+    .btn-d:hover{background:var(--rust);color:#fff;transform:translateY(-2px);box-shadow:0 10px 28px rgba(192,66,42,.3)}
+    .btn-o{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--ink);font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:14px 32px;border-radius:2px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:all .25s}
+    .btn-o:hover{background:var(--ink);color:#fff}
+    .btn-r{display:inline-flex;align-items:center;gap:10px;background:var(--rust);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:15px 34px;border-radius:2px;text-decoration:none;border:none;cursor:pointer;transition:all .25s}
+    .btn-r:hover{background:#a8361e;color:#fff;transform:translateY(-2px);box-shadow:0 10px 26px rgba(192,66,42,.35)}
+    .btn-w{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:13px 26px;border-radius:2px;text-decoration:none;border:none;cursor:pointer;transition:all .22s}
+    .btn-w:hover{background:var(--caramel);color:#fff}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideRight{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:translateX(0)}}
+
+    /* ANNOUNCEMENT BAR */
+    .ann-bar{background:var(--ink);color:var(--caramel);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;padding:9px 0;overflow:hidden}
+    .ann-track{display:inline-block;white-space:nowrap;animation:ticker 22s linear infinite}
+    .ann-track span{margin:0 28px}
+    .ann-track i{margin-right:6px;opacity:.6}
+    @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* NAVBAR */
+    .navbar{background:rgba(250,250,248,.97);border-bottom:1px solid var(--linen);padding:16px 0;position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px);transition:box-shadow .3s}
+    .navbar.scrolled{box-shadow:var(--shadow-md)}
+    .navbar-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.08em;color:var(--ink)!important;text-decoration:none}
+    .navbar-brand span{color:var(--rust)}
+    .nav-link{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)!important;padding:6px 13px!important;position:relative;transition:color .2s}
+    .nav-link::after{content:'';position:absolute;bottom:0;left:13px;right:13px;height:1.5px;background:var(--rust);transform:scaleX(0);transition:transform .3s}
+    .nav-link:hover{color:var(--rust)!important}
+    .nav-link:hover::after{transform:scaleX(1)}
+    .nav-icons a{color:var(--ink);font-size:1.05rem;margin-left:16px;position:relative;transition:color .2s;text-decoration:none}
+    .nav-icons a:hover{color:var(--rust)}
+    .cart-badge{position:absolute;top:-7px;right:-7px;background:var(--rust);color:#fff;font-size:.55rem;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:55% 45%;min-height:92vh;overflow:hidden;background:var(--cream)}
+    .hero-left{padding:80px 70px 80px 80px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:var(--cream)}
+    .hero-left::before{content:'STRYDE';position:absolute;bottom:-60px;left:-30px;font-family:'Bebas Neue',sans-serif;font-size:18vw;color:rgba(26,23,20,.04);line-height:1;pointer-events:none;white-space:nowrap}
+    .hero-pill{display:inline-flex;align-items:center;gap:8px;background:var(--rust-lt);border:1px solid rgba(192,66,42,.2);color:var(--rust);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 16px;border-radius:2px;margin-bottom:28px;width:fit-content;animation:fadeUp .6s ease both}
+    .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,8vw,8.5rem);line-height:.9;letter-spacing:.02em;color:var(--ink);margin-bottom:24px;animation:fadeUp .6s .12s ease both}
+    .hero-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.52em;color:var(--caramel);display:block}
+    .hero-desc{color:var(--ink60);font-size:.98rem;font-weight:300;line-height:1.75;max-width:360px;margin-bottom:40px;animation:fadeUp .6s .24s ease both}
+    .hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;animation:fadeUp .6s .36s ease both}
+    .hero-stats{display:flex;gap:36px;margin-top:56px;animation:fadeUp .6s .5s ease both;padding-top:36px;border-top:1px solid var(--fog)}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--rust);line-height:1}
+    .stat-lbl{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink30);margin-top:4px}
+    .hero-right{position:relative;overflow:hidden;background:var(--linen)}
+    .hero-right>img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 8s ease}
+    .hero-right:hover>img{transform:scale(1.05)}
+    .hero-chip{position:absolute;bottom:44px;left:-20px;background:#fff;border:1px solid var(--fog);border-radius:4px;padding:18px 24px;box-shadow:var(--shadow-md);animation:slideRight .8s .9s ease both;min-width:170px}
+    .hero-chip-num{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--rust);line-height:1}
+    .hero-chip-text{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink60)}
+
+    /* MARQUEE */
+    .marquee-strip{background:var(--rust);padding:13px 0;overflow:hidden;white-space:nowrap}
+    .marquee-inner{display:inline-block;animation:marqueeAnim 20s linear infinite}
+    .marquee-inner span{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.18em;color:#fff;margin:0 28px}
+    .marquee-inner span i{margin-right:8px;color:rgba(255,255,255,.55)}
+    @keyframes marqueeAnim{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    /* FEATURES STRIP */
+    .features-strip{background:#fff;border-top:1px solid var(--linen);border-bottom:1px solid var(--linen);padding:0}
+    .feat-item{display:flex;align-items:center;gap:16px;padding:28px 24px;border-right:1px solid var(--linen);transition:background .2s;height:100%}
+    .feat-item:last-child{border-right:none}
+    .feat-item:hover{background:var(--cream)}
+    .feat-icon{width:48px;height:48px;background:var(--cream);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--rust);font-size:1.1rem;flex-shrink:0}
+    .feat-title{font-size:.88rem;font-weight:700;color:var(--ink)}
+    .feat-desc{font-size:.76rem;color:var(--ink60);margin-top:2px}
+
+    /* CATEGORIES */
+    .categories-section{padding:100px 0;background:var(--snow)}
+    .cat-card{display:block;text-decoration:none;position:relative;overflow:hidden;border-radius:4px;cursor:pointer}
+    .cat-card img{width:100%;object-fit:cover;display:block;transition:transform .65s cubic-bezier(.25,.46,.45,.94)}
+    .cat-card-lg img{height:520px}
+    .cat-card-sm img{height:248px}
+    .cat-card:hover img{transform:scale(1.07)}
+    .cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,.78) 0%,rgba(10,8,6,.04) 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:34px}
+    .cat-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,169,110,.9);margin-bottom:6px}
+    .cat-name{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:#fff;line-height:1;margin-bottom:14px}
+    .cat-cta{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .3s}
+    .cat-card:hover .cat-cta{opacity:1;transform:translateY(0)}
+    .cat-pill{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.9);color:var(--ink);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 13px;border-radius:20px}
+
+    /* FLASH SALE */
+    .flash-section{background:var(--cream);border-top:1px solid var(--fog);border-bottom:1px solid var(--fog);padding:70px 0}
+    .flash-badge{display:inline-flex;align-items:center;gap:8px;background:var(--rust);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;border-radius:20px;margin-bottom:20px}
+    .flash-badge i{animation:blink 1s ease infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+    .countdown{display:flex;gap:16px;margin-top:28px}
+    .cd-box{background:#fff;border:1px solid var(--fog);border-radius:4px;padding:18px 24px;text-align:center;min-width:86px;box-shadow:0 2px 10px rgba(26,23,20,.06)}
+    .cd-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--rust);line-height:1}
+    .cd-lbl{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink60);margin-top:4px}
+    .cd-sep{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--ink30);align-self:center;padding-top:4px}
+    .flash-img{border-radius:4px;overflow:hidden;height:340px;position:relative}
+    .flash-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .flash-img:hover img{transform:scale(1.04)}
+    .flash-img-badge{position:absolute;top:20px;left:20px;background:var(--rust);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.05em;padding:8px 18px;border-radius:2px}
+    .flash-img-badge small{display:block;font-family:'DM Sans',sans-serif;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+
+    /* PRODUCTS */
+    .products-section{padding:100px 0;background:var(--snow)}
+    .filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .filter-tab{background:transparent;border:1.5px solid var(--fog);color:var(--ink60);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 20px;border-radius:2px;cursor:pointer;transition:all .2s}
+    .filter-tab:hover,.filter-tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .product-card{background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;cursor:pointer;position:relative;transition:transform .3s,box-shadow .3s}
+    .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+    .product-img-wrap{position:relative;overflow:hidden}
+    .product-img-wrap img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .55s ease}
+    .product-card:hover .product-img-wrap img{transform:scale(1.06)}
+    .prod-actions{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;gap:7px;opacity:0;transform:translateX(8px);transition:all .28s}
+    .product-card:hover .prod-actions{opacity:1;transform:translateX(0)}
+    .prod-action-btn{width:36px;height:36px;background:#fff;border:1px solid var(--linen);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:.82rem;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(26,23,20,.1)}
+    .prod-action-btn:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
+    .prod-badge{position:absolute;top:14px;left:14px;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:2px}
+    .badge-new{background:var(--ink);color:#fff}
+    .badge-sale{background:var(--rust);color:#fff}
+    .badge-hot{background:var(--caramel);color:#fff}
+    .prod-info{padding:18px}
+    .prod-brand{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px}
+    .prod-name{font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.3}
+    .prod-swatches{display:flex;gap:5px;margin-bottom:12px}
+    .swatch{width:16px;height:16px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .15s}
+    .swatch.active,.swatch:hover{border-color:var(--ink);transform:scale(1.2)}
+    .prod-bottom{display:flex;align-items:center;justify-content:space-between}
+    .prod-price{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;color:var(--ink);letter-spacing:.04em}
+    .prod-price-old{font-size:.8rem;color:var(--ink30);text-decoration:line-through;margin-left:5px}
+    .prod-stars{color:var(--caramel);font-size:.65rem;margin-bottom:8px}
+    .prod-stars span{color:var(--ink30);font-size:.7rem;margin-left:3px}
+    .add-btn{width:36px;height:36px;background:var(--ink);color:#fff;border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;cursor:pointer;transition:all .22s}
+    .add-btn:hover{background:var(--rust);transform:scale(1.1)}
+
+    /* PROMO */
+    .promo-section{padding:80px 0;background:var(--cream)}
+    .promo-card{border-radius:4px;overflow:hidden;position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:48px}
+    .promo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .promo-card:hover img{transform:scale(1.04)}
+    .promo-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,.82) 0%,rgba(8,6,4,.12) 65%)}
+    .promo-card>*{position:relative;z-index:2}
+    .promo-eyebrow{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);margin-bottom:8px}
+    .promo-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:#fff;line-height:1;margin-bottom:8px}
+    .promo-big{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:var(--rust);line-height:.85;display:block;margin-bottom:24px}
+
+    /* LOOKBOOK */
+    .lookbook-section{padding:100px 0;background:#fff}
+    .look-card{position:relative;overflow:hidden;border-radius:4px;cursor:pointer;display:block;text-decoration:none}
+    .look-card img{width:100%;object-fit:cover;display:block;transition:transform .6s ease}
+    .look-card-tall img{height:540px}
+    .look-card-short img{height:255px}
+    .look-card:hover img{transform:scale(1.06)}
+    .look-overlay{position:absolute;inset:0;background:rgba(10,8,6,0);transition:background .35s;display:flex;align-items:flex-end;padding:28px}
+    .look-card:hover .look-overlay{background:rgba(10,8,6,.45)}
+    .look-tag{background:#fff;color:var(--ink);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;border-radius:2px;opacity:0;transform:translateY(8px);transition:all .32s}
+    .look-card:hover .look-tag{opacity:1;transform:translateY(0)}
+    .look-num{position:absolute;top:18px;left:18px;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:rgba(255,255,255,.6);letter-spacing:.08em}
+
+    /* BRANDS */
+    .brands-section{background:var(--cream);border-top:1px solid var(--fog);border-bottom:1px solid var(--fog);padding:52px 0}
+    .brand-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:.14em;color:var(--stone);transition:color .25s;cursor:pointer;padding:14px;text-align:center;display:flex;align-items:center;justify-content:center}
+    .brand-logo:hover{color:var(--rust)}
+
+    /* SIZE GUIDE */
+    .size-section{padding:90px 0;background:var(--snow)}
+    .size-card{background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden}
+    .size-card-head{background:var(--ink);color:#fff;padding:18px 24px}
+    .size-card-head h5{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.06em;margin:0}
+    .size-table{width:100%;border-collapse:collapse}
+    .size-table th,.size-table td{padding:12px 18px;font-size:.82rem;border-bottom:1px solid var(--linen);text-align:center}
+    .size-table th{background:var(--cream);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;color:var(--ink60)}
+    .size-table tr:last-child td{border-bottom:none}
+    .size-table tbody tr:hover td{background:var(--cream)}
+    .size-tip{background:var(--rust-lt);border-left:3px solid var(--rust);padding:16px 20px;border-radius:0 4px 4px 0;font-size:.84rem;color:var(--ink);margin-top:20px}
+    .size-tip i{color:var(--rust);margin-right:8px}
+
+    /* TESTIMONIALS */
+    .testi-section{padding:100px 0;background:var(--cream)}
+    .testi-card{background:#fff;border:1px solid var(--linen);border-radius:4px;padding:34px;height:100%;transition:all .3s;border-bottom:3px solid transparent}
+    .testi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-bottom-color:var(--rust)}
+    .testi-quote{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--caramel);line-height:1;margin-bottom:14px}
+    .testi-text{font-size:.93rem;line-height:1.75;font-weight:300;color:var(--ink60);margin-bottom:26px}
+    .testi-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;margin-right:13px}
+    .testi-name{font-weight:700;font-size:.88rem;color:var(--ink)}
+    .testi-city{font-size:.72rem;color:var(--ink30);letter-spacing:.06em}
+
+    /* INSTAGRAM */
+    .insta-section{padding:90px 0 0;background:#fff}
+    .insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:40px}
+    .insta-item{position:relative;overflow:hidden;aspect-ratio:1;cursor:pointer}
+    .insta-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .insta-item:hover img{transform:scale(1.08)}
+    .insta-item-overlay{position:absolute;inset:0;background:rgba(26,23,20,0);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;transition:all .3s}
+    .insta-item:hover .insta-item-overlay{background:rgba(26,23,20,.55)}
+    .insta-item-overlay i{opacity:0;transform:scale(.7);transition:all .3s}
+    .insta-item:hover .insta-item-overlay i{opacity:1;transform:scale(1)}
+
+    /* NEWSLETTER — LIGHT */
+    .nl-section{padding:90px 0;background:var(--linen);border-top:1px solid var(--fog)}
+    .nl-wrap{background:#fff;border:1px solid var(--fog);border-radius:8px;padding:70px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .nl-wrap::before{content:'JOIN';position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:20vw;color:rgba(26,23,20,.03);pointer-events:none;line-height:1}
+    .nl-input-row{display:flex;max-width:520px;background:var(--snow);border:1.5px solid var(--fog);border-radius:3px;overflow:hidden}
+    .nl-input{flex:1;background:transparent;border:none;outline:none;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.9rem;padding:17px 22px}
+    .nl-input::placeholder{color:var(--stone)}
+    .nl-btn{background:var(--rust);color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:17px 26px;cursor:pointer;transition:.22s}
+    .nl-btn:hover{background:var(--ink)}
+    .nl-perks{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+    .nl-perk{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--ink60)}
+    .nl-perk i{color:var(--rust)}
+
+    /* APP DOWNLOAD */
+    .app-section{padding:90px 0;background:var(--snow)}
+    .app-card{background:var(--ink);border-radius:8px;padding:60px;position:relative;overflow:hidden}
+    .app-card::before{content:'';position:absolute;right:-80px;top:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(192,66,42,.25) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+    .app-card>*{position:relative}
+    .app-phone{border-radius:12px;overflow:hidden;width:200px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.4);border:6px solid rgba(255,255,255,.1)}
+    .app-phone img{width:100%;display:block}
+    .app-store-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .store-btn{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:12px 22px;text-decoration:none;color:#fff;transition:all .25s}
+    .store-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+    .store-btn i{font-size:1.6rem}
+    .store-btn-lbl{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+    .store-btn-name{font-size:.9rem;font-weight:700}
+
+    /* FOOTER */
+    footer{background:var(--cream);border-top:1px solid var(--fog);padding:80px 0 0;color:var(--ink60)}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--ink);letter-spacing:.08em;margin-bottom:14px}
+    .footer-brand span{color:var(--rust)}
+    .footer-tagline{font-size:.84rem;line-height:1.7;max-width:240px;color:var(--ink60)}
+    .footer-heading{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);font-weight:700;margin-bottom:18px}
+    .footer-links{list-style:none;padding:0}
+    .footer-links li{margin-bottom:10px}
+    .footer-links a{color:var(--ink60);text-decoration:none;font-size:.84rem;transition:color .2s}
+    .footer-links a:hover{color:var(--rust)}
+    .footer-social{display:flex;gap:10px;margin-top:22px}
+    .social-btn{width:36px;height:36px;border:1.5px solid var(--fog);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--ink60);text-decoration:none;font-size:.88rem;transition:all .22s}
+    .social-btn:hover{border-color:var(--rust);color:var(--rust);background:var(--rust-lt)}
+    .footer-bottom{border-top:1px solid var(--fog);padding:22px 0;margin-top:60px}
+    .footer-bottom p{font-size:.74rem;color:var(--ink30);margin:0}
+    .footer-bottom a{color:var(--ink30);text-decoration:none;margin:0 8px;transition:color .2s;font-size:.74rem}
+    .footer-bottom a:hover{color:var(--rust)}
+    .pay-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+    .pay-chip{background:var(--linen);border:1px solid var(--fog);border-radius:3px;padding:6px 12px;font-size:.82rem;color:var(--ink60)}
+
+    /* QUICK VIEW MODAL */
+    .qv-modal .modal-content{border:1px solid var(--linen);border-radius:6px;overflow:hidden;background:#fff}
+    .qv-modal .modal-body{padding:0}
+    .qv-img{width:100%;height:420px;object-fit:cover;display:block}
+    .qv-details{padding:40px}
+    .qv-brand{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);margin-bottom:6px}
+    .qv-name{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:.04em;color:var(--ink);line-height:1;margin-bottom:14px}
+    .qv-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--rust);letter-spacing:.04em;margin-bottom:20px}
+    .qv-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+    .size-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+    .size-pill{border:1.5px solid var(--fog);background:transparent;color:var(--ink);font-size:.78rem;font-weight:600;padding:7px 16px;border-radius:2px;cursor:pointer;transition:all .2s}
+    .size-pill:hover,.size-pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .qv-color-row{display:flex;gap:8px;margin-bottom:24px}
+    .qv-swatch{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:all .18s}
+    .qv-swatch.active,.qv-swatch:hover{border-color:var(--ink);transform:scale(1.15)}
+
+    /* BACK TO TOP / TOAST */
+    #backToTop{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:var(--ink);color:#fff;border:none;border-radius:3px;font-size:.95rem;cursor:pointer;opacity:0;transform:translateY(16px);transition:all .3s;z-index:900}
+    #backToTop.visible{opacity:1;transform:translateY(0)}
+    #backToTop:hover{background:var(--rust)}
+    .toast-msg{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#fff;border:1px solid var(--linen);color:var(--ink);box-shadow:var(--shadow-md);padding:13px 26px;border-radius:3px;font-size:.82rem;font-weight:600;border-left:3px solid var(--rust);opacity:0;transition:all .3s;z-index:9999;white-space:nowrap}
+    .toast-msg.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    @media(max-width:768px){
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-left{padding:60px 28px}
+      .hero-right{height:60vw}
+      .cat-card-lg img{height:300px}
+      .cat-card-sm img{height:200px}
+      .insta-grid{grid-template-columns:repeat(3,1fr)}
+      .app-card{padding:36px}
+      .nl-wrap{padding:40px 28px}
+      .product-img-wrap img{height:220px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">
+  <div class="ann-track">
+    <span><i class="fa-solid fa-truck-fast"></i>Free Shipping Over ₹999</span>
+    <span><i class="fa-solid fa-bolt"></i>New Drops Every Friday</span>
+    <span><i class="fa-solid fa-tag"></i>Use Code STRYDE20 — 20% Off First Order</span>
+    <span><i class="fa-solid fa-rotate-left"></i>30-Day Easy Returns</span>
+    <span><i class="fa-solid fa-shield-halved"></i>100% Secure Checkout</span>
+    <span><i class="fa-solid fa-truck-fast"></i>Free Shipping Over ₹999</span>
+    <span><i class="fa-solid fa-bolt"></i>New Drops Every Friday</span>
+    <span><i class="fa-solid fa-tag"></i>Use Code STRYDE20 — 20% Off First Order</span>
+    <span><i class="fa-solid fa-rotate-left"></i>30-Day Easy Returns</span>
+    <span><i class="fa-solid fa-shield-halved"></i>100% Secure Checkout</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">STRY<span>DE</span></a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">Shoes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#categories">T-Shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#products">New Arrivals</a></li>
+        <li class="nav-item"><a class="nav-link" href="#flash">Sale</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lookbook">Lookbook</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+      </ul>
+      <div class="nav-icons d-flex align-items-center">
+        <a href="#" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="#" title="Wishlist"><i class="fa-regular fa-heart"></i></a>
+        <a href="#" title="Cart" style="position:relative"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge" id="cartCount">3</span></a>
+        <a href="#" title="Account"><i class="fa-regular fa-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill"><i class="fa-solid fa-circle-dot"></i>New Season — SS 2026</div>
+    <h1 class="hero-title">Wear<br>Your<br><em>Ambition.</em></h1>
+    <p class="hero-desc">Curated kicks &amp; premium threads for those who move with intention. Style that never settles for ordinary.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-d">Shop Now <i class="fa-solid fa-arrow-right fa-sm"></i></a>
+      <a href="#categories" class="btn-o">Explore <i class="fa-solid fa-arrow-right fa-sm"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12K+</div><div class="stat-lbl">Happy Customers</div></div>
+      <div><div class="stat-num">500+</div><div class="stat-lbl">Products</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-lbl">Avg Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=85&fit=crop" alt="Hero Shoe"/>
+    <div class="hero-chip">
+      <div class="hero-chip-num">NEW</div>
+      <div class="hero-chip-text">SS '26 Drop</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span><i class="fa-solid fa-star"></i>Premium Quality</span>
+    <span><i class="fa-solid fa-bolt"></i>Express Delivery</span>
+    <span><i class="fa-solid fa-rotate-left"></i>Easy Returns</span>
+    <span><i class="fa-solid fa-shield-halved"></i>Secure Payments</span>
+    <span><i class="fa-solid fa-fire"></i>Trending Styles</span>
+    <span><i class="fa-solid fa-tag"></i>Exclusive Deals</span>
+    <span><i class="fa-solid fa-star"></i>Premium Quality</span>
+    <span><i class="fa-solid fa-bolt"></i>Express Delivery</span>
+    <span><i class="fa-solid fa-rotate-left"></i>Easy Returns</span>
+    <span><i class="fa-solid fa-shield-halved"></i>Secure Payments</span>
+    <span><i class="fa-solid fa-fire"></i>Trending Styles</span>
+    <span><i class="fa-solid fa-tag"></i>Exclusive Deals</span>
+  </div>
+</div>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="container-fluid px-0">
+    <div class="row g-0">
+      <div class="col-sm-6 col-lg-3"><div class="feat-item"><div class="feat-icon"><i class="fa-solid fa-truck-fast"></i></div><div><div class="feat-title">Free Delivery</div><div class="feat-desc">On orders above ₹999 across India</div></div></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feat-item"><div class="feat-icon"><i class="fa-solid fa-rotate-left"></i></div><div><div class="feat-title">30-Day Returns</div><div class="feat-desc">Hassle-free exchange &amp; refunds</div></div></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feat-item"><div class="feat-icon"><i class="fa-solid fa-lock"></i></div><div><div class="feat-title">Secure Checkout</div><div class="feat-desc">UPI, Cards, Net Banking — SSL secured</div></div></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="feat-item"><div class="feat-icon"><i class="fa-solid fa-headset"></i></div><div><div class="feat-title">24/7 Support</div><div class="feat-desc">Real humans always ready to help</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7"><div class="lbl">Collections</div><h2 class="dtitle">Shop by<br>Category</h2></div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0"><a href="#" class="btn-o">View All Categories <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <a class="cat-card" href="#">
+          <img class="cat-card-lg" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=900&q=80&fit=crop" alt="Shoes"/>
+          <div class="cat-overlay"><div class="cat-tag"><i class="fa-solid fa-shoe-prints me-1"></i>Footwear</div><div class="cat-name">Shoes &<br>Sneakers</div><div class="cat-cta">Shop Now <i class="fa-solid fa-arrow-right fa-sm"></i></div></div>
+          <div class="cat-pill">120+ Styles</div>
+        </a>
+      </div>
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <a class="cat-card" href="#">
+          <img class="cat-card-sm" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80&fit=crop" alt="T-Shirts"/>
+          <div class="cat-overlay"><div class="cat-tag"><i class="fa-solid fa-shirt me-1"></i>Apparel</div><div class="cat-name">T-Shirts</div><div class="cat-cta">Shop Now <i class="fa-solid fa-arrow-right fa-sm"></i></div></div>
+          <div class="cat-pill">80+ Styles</div>
+        </a>
+        <a class="cat-card" href="#">
+          <img class="cat-card-sm" src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=700&q=80&fit=crop" alt="Hoodies"/>
+          <div class="cat-overlay"><div class="cat-tag"><i class="fa-solid fa-fire me-1"></i>Hot Picks</div><div class="cat-name">Hoodies</div><div class="cat-cta">Shop Now <i class="fa-solid fa-arrow-right fa-sm"></i></div></div>
+          <div class="cat-pill">45+ Styles</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLASH SALE COUNTDOWN -->
+<section class="flash-section" id="flash">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="flash-badge"><i class="fa-solid fa-bolt"></i>Flash Sale Live Now</div>
+        <div class="lbl">Limited Time</div>
+        <h2 class="dtitle">Deals That<br>Won't Wait</h2>
+        <p style="color:var(--ink60);font-size:.95rem;line-height:1.7;margin-top:14px;max-width:380px;">Massive discounts on top picks — Shoes, Tees &amp; more. Timer runs out, deal is gone.</p>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cdH">08</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><div class="cd-num" id="cdM">34</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-box"><div class="cd-num" id="cdS">22</div><div class="cd-lbl">Secs</div></div>
+        </div>
+        <div class="mt-4"><a href="#" class="btn-r">Grab the Deal <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6"><div class="flash-img"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&q=80&fit=crop" alt=""/><div class="flash-img-badge"><small>Shoes</small>40% OFF</div></div></div>
+          <div class="col-6"><div class="flash-img"><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80&fit=crop" alt=""/><div class="flash-img-badge"><small>Tees</small>Buy 2 Get 1</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7"><div class="lbl">Hand-Picked</div><h2 class="dtitle">Featured<br>Products</h2></div>
+      <div class="col-lg-5 mt-3 mt-lg-0">
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="shoes">Shoes</button>
+          <button class="filter-tab" data-filter="tshirt">T-Shirts</button>
+          <button class="filter-tab" data-filter="sale">On Sale</button>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4" id="productGrid">
+
+      <div class="col-6 col-lg-3 product-item" data-cat="shoes">
+        <div class="product-card" onclick="openQV('Air Runner Pro X','Nike','₹4,299','','https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=500&q=80&fit=crop" alt="Air Runner Pro X"/>
+            <div class="prod-badge badge-new">New</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)" title="Wishlist"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Air Runner Pro X','Nike','₹4,299','','https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80&fit=crop')" title="Quick View"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Nike</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(128)</span></div>
+            <div class="prod-name">Air Runner Pro X</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#1a1714"></div><div class="swatch" style="background:#c0422a"></div><div class="swatch" style="background:#b8924a"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹4,299</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="tshirt">
+        <div class="product-card" onclick="openQV('Classic Oversized Tee','Stryde Original','₹899','','https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80&fit=crop" alt="Classic Oversized Tee"/>
+            <div class="prod-badge badge-hot">Trending</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Classic Oversized Tee','Stryde Original','₹899','','https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Stryde Original</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(214)</span></div>
+            <div class="prod-name">Classic Oversized Tee</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#eee;border:1.5px solid #ccc"></div><div class="swatch" style="background:#1a1714"></div><div class="swatch" style="background:#7b6b56"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹899</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="shoes sale">
+        <div class="product-card" onclick="openQV('UltraBoost Lite 24','Adidas','₹6,299','₹8,999','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&q=80&fit=crop" alt="UltraBoost Lite"/>
+            <div class="prod-badge badge-sale">−30%</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('UltraBoost Lite 24','Adidas','₹6,299','₹8,999','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Adidas</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(97)</span></div>
+            <div class="prod-name">UltraBoost Lite 24</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#d4d4d4"></div><div class="swatch" style="background:#1a1714"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹6,299</span><span class="prod-price-old">₹8,999</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="tshirt sale">
+        <div class="product-card" onclick="openQV('Graphic Street Tee','Stryde Original','₹699','₹899','https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80&fit=crop" alt="Graphic Street Tee"/>
+            <div class="prod-badge badge-sale">−20%</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Graphic Street Tee','Stryde Original','₹699','₹899','https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Stryde Original</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(63)</span></div>
+            <div class="prod-name">Graphic Street Tee</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#1a1714"></div><div class="swatch" style="background:#c0422a"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹699</span><span class="prod-price-old">₹899</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="shoes">
+        <div class="product-card" onclick="openQV('Retro Racer Elite','Puma','₹5,499','','https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80&fit=crop" alt="Retro Racer"/>
+            <div class="prod-badge badge-new">New</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Retro Racer Elite','Puma','₹5,499','','https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Puma</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(189)</span></div>
+            <div class="prod-name">Retro Racer Elite</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#fff;border:1.5px solid #ccc"></div><div class="swatch" style="background:#c0422a"></div><div class="swatch" style="background:#1a1714"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹5,499</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="tshirt">
+        <div class="product-card" onclick="openQV('Essential White Tee','Stryde Original','₹549','','https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&q=80&fit=crop" alt="Essential Tee"/>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Essential White Tee','Stryde Original','₹549','','https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Stryde Original</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(44)</span></div>
+            <div class="prod-name">Essential White Tee</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#f5f1ea;border:1.5px solid #ccc"></div><div class="swatch" style="background:#1a1714"></div><div class="swatch" style="background:#7b6b56"></div><div class="swatch" style="background:#c0422a"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹549</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="shoes sale">
+        <div class="product-card" onclick="openQV('Trail Blazer GTX','Reebok','₹3,749','₹4,999','https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&q=80&fit=crop" alt="Trail Blazer"/>
+            <div class="prod-badge badge-sale">−25%</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Trail Blazer GTX','Reebok','₹3,749','₹4,999','https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Reebok</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>(73)</span></div>
+            <div class="prod-name">Trail Blazer GTX</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#6b5a47"></div><div class="swatch" style="background:#1a1714"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹3,749</span><span class="prod-price-old">₹4,999</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3 product-item" data-cat="tshirt">
+        <div class="product-card" onclick="openQV('Premium Polo Classic','Stryde Premium','₹1,299','','https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80&fit=crop')">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=500&q=80&fit=crop" alt="Premium Polo"/>
+            <div class="prod-badge badge-hot">Best Seller</div>
+            <div class="prod-actions">
+              <button class="prod-action-btn" onclick="event.stopPropagation();toggleWish(this)"><i class="fa-regular fa-heart"></i></button>
+              <button class="prod-action-btn" onclick="event.stopPropagation();openQV('Premium Polo Classic','Stryde Premium','₹1,299','','https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80&fit=crop')"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="prod-info">
+            <div class="prod-brand">Stryde Premium</div>
+            <div class="prod-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(302)</span></div>
+            <div class="prod-name">Premium Polo Classic</div>
+            <div class="prod-swatches"><div class="swatch active" style="background:#c5bdb0"></div><div class="swatch" style="background:#1a1714"></div><div class="swatch" style="background:#c0422a"></div></div>
+            <div class="prod-bottom"><div><span class="prod-price">₹1,299</span></div><button class="add-btn" onclick="event.stopPropagation();addToCart(this)"><i class="fa-solid fa-plus"></i></button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-5"><a href="#" class="btn-o">Load More Products <i class="fa-solid fa-arrow-down fa-sm"></i></a></div>
+  </div>
+</section>
+
+<!-- PROMO BANNERS -->
+<section class="promo-section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1465453869711-7e174808ace9?w=800&q=80&fit=crop" alt="Shoes Sale"/>
+          <div class="promo-eyebrow"><i class="fa-solid fa-bolt me-1"></i>Limited Time Offer</div>
+          <div class="promo-title">Step Into Savings</div>
+          <span class="promo-big">UP TO 40% OFF</span>
+          <a href="#" class="btn-w">Shop Shoes <i class="fa-solid fa-arrow-right fa-sm"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="promo-card">
+          <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=800&q=80&fit=crop" alt="Tshirt Sale"/>
+          <div class="promo-eyebrow"><i class="fa-solid fa-fire me-1"></i>Trending Now</div>
+          <div class="promo-title">Fresh Fits, Fresh Feel</div>
+          <span class="promo-big">BUY 2 GET 1</span>
+          <a href="#" class="btn-w">Shop T-Shirts <i class="fa-solid fa-arrow-right fa-sm"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook-section" id="lookbook">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7"><div class="lbl">Style Inspiration</div><h2 class="dtitle">The Lookbook<br>SS '26</h2></div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0"><a href="#" class="btn-o">Full Lookbook <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-lg-4">
+        <a class="look-card" href="#">
+          <img class="look-card-tall" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&fit=crop" alt="Look 01"/>
+          <div class="look-overlay"><div class="look-tag">Shop This Look <i class="fa-solid fa-arrow-right fa-sm ms-1"></i></div></div>
+          <div class="look-num">01</div>
+        </a>
+      </div>
+      <div class="col-lg-4 d-flex flex-column gap-3">
+        <a class="look-card" href="#">
+          <img class="look-card-short" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80&fit=crop" alt="Look 02"/>
+          <div class="look-overlay"><div class="look-tag">Shop This Look <i class="fa-solid fa-arrow-right fa-sm ms-1"></i></div></div>
+          <div class="look-num">02</div>
+        </a>
+        <a class="look-card" href="#">
+          <img class="look-card-short" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80&fit=crop" alt="Look 03"/>
+          <div class="look-overlay"><div class="look-tag">Shop This Look <i class="fa-solid fa-arrow-right fa-sm ms-1"></i></div></div>
+          <div class="look-num">03</div>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <a class="look-card" href="#">
+          <img class="look-card-tall" src="https://images.unsplash.com/photo-1495385794356-15371f348c31?w=600&q=80&fit=crop" alt="Look 04"/>
+          <div class="look-overlay"><div class="look-tag">Shop This Look <i class="fa-solid fa-arrow-right fa-sm ms-1"></i></div></div>
+          <div class="look-num">04</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands-section">
+  <div class="container">
+    <div class="text-center mb-4"><div class="lbl justify-content-center">Our Partners</div></div>
+    <div class="row text-center">
+      <div class="col-4 col-md-2"><div class="brand-logo">NIKE</div></div>
+      <div class="col-4 col-md-2"><div class="brand-logo">ADIDAS</div></div>
+      <div class="col-4 col-md-2"><div class="brand-logo">PUMA</div></div>
+      <div class="col-4 col-md-2"><div class="brand-logo">REEBOK</div></div>
+      <div class="col-4 col-md-2"><div class="brand-logo">LEVI'S</div></div>
+      <div class="col-4 col-md-2"><div class="brand-logo">H&M</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE -->
+<section class="size-section">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7"><div class="lbl">Find Your Fit</div><h2 class="dtitle">Size Guide</h2></div>
+      <div class="col-lg-5 mt-3 mt-lg-0 text-lg-end">
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="filter-tab active" onclick="switchGuide(this,'shoes')">Shoes</button>
+          <button class="filter-tab" onclick="switchGuide(this,'shirts')">T-Shirts</button>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="size-card" id="shoesGuide">
+          <div class="size-card-head"><h5><i class="fa-solid fa-shoe-prints me-2"></i>Shoes Size Chart</h5></div>
+          <table class="size-table">
+            <thead><tr><th>India</th><th>UK</th><th>US (Men)</th><th>US (Women)</th><th>EU</th><th>Foot Length</th></tr></thead>
+            <tbody>
+              <tr><td>6</td><td>5</td><td>6</td><td>7.5</td><td>39</td><td>24.5 cm</td></tr>
+              <tr><td>7</td><td>6</td><td>7</td><td>8.5</td><td>40</td><td>25.5 cm</td></tr>
+              <tr><td>8</td><td>7</td><td>8</td><td>9.5</td><td>41</td><td>26.5 cm</td></tr>
+              <tr><td>9</td><td>8</td><td>9</td><td>10.5</td><td>42</td><td>27.5 cm</td></tr>
+              <tr><td>10</td><td>9</td><td>10</td><td>11.5</td><td>43</td><td>28.5 cm</td></tr>
+              <tr><td>11</td><td>10</td><td>11</td><td>12.5</td><td>44</td><td>29.5 cm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="size-card d-none" id="shirtsGuide">
+          <div class="size-card-head"><h5><i class="fa-solid fa-shirt me-2"></i>T-Shirts Size Chart</h5></div>
+          <table class="size-table">
+            <thead><tr><th>Size</th><th>Chest (cm)</th><th>Length (cm)</th><th>Shoulder (cm)</th><th>Fits</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>86–91</td><td>68</td><td>41</td><td>34–36"</td></tr>
+              <tr><td>S</td><td>91–96</td><td>70</td><td>43</td><td>36–38"</td></tr>
+              <tr><td>M</td><td>96–101</td><td>72</td><td>45</td><td>38–40"</td></tr>
+              <tr><td>L</td><td>101–106</td><td>74</td><td>47</td><td>40–42"</td></tr>
+              <tr><td>XL</td><td>106–111</td><td>76</td><td>49</td><td>42–44"</td></tr>
+              <tr><td>XXL</td><td>111–116</td><td>78</td><td>51</td><td>44–46"</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="size-tip"><i class="fa-solid fa-lightbulb"></i><strong>Pro Tip:</strong> Measure your foot in the evening — feet swell slightly throughout the day. When between sizes, always size up.</div>
+      </div>
+      <div class="col-lg-4">
+        <div style="background:var(--cream);border:1px solid var(--fog);border-radius:4px;padding:28px;">
+          <div style="font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:18px;"><i class="fa-solid fa-ruler me-2" style="color:var(--rust)"></i>How to Measure</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--ink60)"><div style="width:26px;height:26px;background:var(--rust);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">1</div><div>Stand on paper barefoot and trace your foot outline.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--ink60)"><div style="width:26px;height:26px;background:var(--rust);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">2</div><div>Measure from heel to longest toe in centimetres.</div></div>
+            <div style="display:flex;gap:12px;align-items:flex-start;font-size:.84rem;color:var(--ink60)"><div style="width:26px;height:26px;background:var(--rust);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0">3</div><div>Match your measurement to the chart and pick your size.</div></div>
+          </div>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--fog)">
+            <a href="#" class="btn-r" style="width:100%;justify-content:center">Chat with Sizing Expert <i class="fa-solid fa-comment-dots fa-sm"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section">
+  <div class="container">
+    <div class="text-center mb-5"><div class="lbl justify-content-center">Customer Love</div><h2 class="dtitle">What People<br>Are Saying</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Ordered the UltraBoost and it arrived in just 2 days. The quality is insane for the price. Will definitely be a repeat customer!</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
+            <div><div class="testi-name">Arjun Mehta</div><div class="testi-city">Delhi &nbsp;<i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">The oversized tees are everything! Soft fabric, great fit, and the stitching is chef's kiss. Absolutely love the whole STRYDE vibe.</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
+            <div><div class="testi-name">Priya Sharma</div><div class="testi-city">Mumbai &nbsp;<i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Got wrong size and the exchange was done in 3 days. Clean packaging, no questions asked. Excellent service all around!</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=face" class="testi-avatar" alt=""/>
+            <div><div class="testi-name">Rahul Verma</div><div class="testi-city">Bangalore &nbsp;<i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star text-warning" style="font-size:.65rem"></i><i class="fa-solid fa-star-half-stroke text-warning" style="font-size:.65rem"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM FEED -->
+<section class="insta-section">
+  <div class="container px-0 px-lg-3">
+    <div class="text-center mb-2">
+      <div class="lbl justify-content-center">Follow Us</div>
+      <h2 class="dtitle">@stryde.official</h2>
+      <p style="color:var(--ink60);font-size:.9rem;margin-top:10px;">Tag #StrydeStyle for a chance to be featured</p>
+    </div>
+  </div>
+  <div class="insta-grid mt-4">
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+    <div class="insta-item"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=300&q=80&fit=crop" alt=""/><div class="insta-item-overlay"><i class="fa-brands fa-instagram"></i></div></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl-section">
+  <div class="container">
+    <div class="nl-wrap">
+      <div class="row align-items-center">
+        <div class="col-lg-5 mb-5 mb-lg-0">
+          <div class="lbl">Stay in the Loop</div>
+          <h2 class="dtitle">Get Early<br>Access &amp; Deals</h2>
+          <p style="color:var(--ink60);font-size:.9rem;margin-top:14px;max-width:340px;line-height:1.7">Join 12,000+ subscribers. Exclusive member deals, weekly drops, and style tips — straight to your inbox.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="nl-input-row">
+            <input type="email" class="nl-input" placeholder="Your email address…" id="nlEmail"/>
+            <button class="nl-btn" onclick="subscribeNL()">Subscribe</button>
+          </div>
+          <div class="nl-perks">
+            <div class="nl-perk"><i class="fa-solid fa-check"></i>No spam, ever</div>
+            <div class="nl-perk"><i class="fa-solid fa-check"></i>Exclusive member deals</div>
+            <div class="nl-perk"><i class="fa-solid fa-check"></i>Unsubscribe anytime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-section">
+  <div class="container">
+    <div class="app-card">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <div class="lbl" style="color:var(--caramel)"><span style="background:var(--caramel)"></span>Mobile App</div>
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,5rem);color:#fff;letter-spacing:.04em;line-height:1;margin-bottom:18px">Shop Smarter<br>on the Go</h2>
+          <p style="color:rgba(255,255,255,.5);font-size:.93rem;line-height:1.75;max-width:360px;margin-bottom:32px">Get push notifications for flash sales, track your orders in real-time, and unlock exclusive app-only deals.</p>
+          <div class="app-store-btns">
+            <a href="#" class="store-btn"><i class="fa-brands fa-apple"></i><div><div class="store-btn-lbl">Download on the</div><div class="store-btn-name">App Store</div></div></a>
+            <a href="#" class="store-btn"><i class="fa-brands fa-google-play"></i><div><div class="store-btn-lbl">Get it on</div><div class="store-btn-name">Google Play</div></div></a>
+          </div>
+        </div>
+        <div class="col-lg-6 d-flex justify-content-center">
+          <div class="app-phone"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&q=80&fit=crop" alt="App Screenshot"/></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BRAND VIDEO / STORY SECTION
+══════════════════════════════════════════ -->
+<section class="video-section" style="padding:100px 0;background:var(--snow)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <div class="lbl">Our Story</div>
+        <h2 class="dtitle">Born on the<br>Streets of India</h2>
+        <p style="color:var(--ink60);font-size:.95rem;line-height:1.8;margin-top:18px;">STRYDE started in a small garage in Lucknow with one vision — premium-grade footwear and apparel that everyday people could actually afford. No compromise, no shortcuts.</p>
+        <div style="display:flex;gap:32px;margin-top:36px;padding-top:32px;border-top:1px solid var(--fog)">
+          <div><div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--rust);line-height:1">2019</div><div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink30);margin-top:4px">Founded</div></div>
+          <div><div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--rust);line-height:1">28+</div><div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink30);margin-top:4px">Cities Served</div></div>
+          <div><div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--rust);line-height:1">100%</div><div style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink30);margin-top:4px">Authentic</div></div>
+        </div>
+        <div style="margin-top:36px;display:flex;gap:14px;align-items:center">
+          <a href="#" class="btn-d">Our Full Story <i class="fa-solid fa-arrow-right fa-sm"></i></a>
+          <button onclick="openVideoModal()" style="display:flex;align-items:center;gap:10px;background:transparent;border:none;cursor:pointer;color:var(--ink);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase">
+            <span style="width:44px;height:44px;background:var(--rust);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0;box-shadow:0 0 0 8px rgba(192,66,42,.12)"><i class="fa-solid fa-play"></i></span>Watch Film
+          </button>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div style="position:relative;border-radius:6px;overflow:hidden;cursor:pointer" onclick="openVideoModal()">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80&fit=crop" alt="Brand Story" style="width:100%;height:460px;object-fit:cover;display:block"/>
+          <div style="position:absolute;inset:0;background:rgba(10,8,6,.3);display:flex;align-items:center;justify-content:center">
+            <div style="width:72px;height:72px;background:rgba(255,255,255,.95);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--rust);box-shadow:0 8px 30px rgba(0,0,0,.2);transition:transform .3s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+              <i class="fa-solid fa-play" style="margin-left:4px"></i>
+            </div>
+          </div>
+          <div style="position:absolute;top:24px;left:24px;background:var(--caramel);color:#fff;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:6px 16px;border-radius:2px">3 MIN FILM</div>
+        </div>
+        <!-- Floating review card -->
+        <div style="position:absolute;margin-top:-56px;margin-left:60%;background:#fff;border:1px solid var(--fog);border-radius:6px;padding:16px 22px;box-shadow:var(--shadow-md);min-width:210px;z-index:2">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <div style="display:flex">
+              <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=32&q=80&fit=crop&crop=face" style="width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-4px;object-fit:cover" alt=""/>
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=32&q=80&fit=crop&crop=face" style="width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover" alt=""/>
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&q=80&fit=crop&crop=face" style="width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover" alt=""/>
+            </div>
+            <span style="font-size:.78rem;font-weight:600;color:var(--ink)">+12K happy</span>
+          </div>
+          <div style="color:var(--caramel);font-size:.78rem"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> <span style="color:var(--ink60);font-weight:700">4.9 / 5.0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div id="videoModal" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,.88);z-index:9999;align-items:center;justify-content:center;padding:24px" onclick="closeVideoModal()">
+  <div style="position:relative;width:100%;max-width:860px" onclick="event.stopPropagation()">
+    <button onclick="closeVideoModal()" style="position:absolute;top:-44px;right:0;background:transparent;border:none;color:#fff;font-size:1.5rem;cursor:pointer"><i class="fa-solid fa-xmark"></i></button>
+    <div style="background:var(--ink);border-radius:6px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:1rem;letter-spacing:.1em;text-transform:uppercase">
+      <div style="text-align:center"><i class="fa-solid fa-film" style="font-size:3rem;margin-bottom:14px;display:block;color:var(--caramel)"></i>Brand film would load here</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LOYALTY / REWARDS PROGRAM
+══════════════════════════════════════════ -->
+<section style="padding:100px 0;background:var(--cream);border-top:1px solid var(--fog)">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="lbl justify-content-center">Members Only</div>
+      <h2 class="dtitle">STRYDE Rewards<br>Program</h2>
+      <p style="color:var(--ink60);font-size:.93rem;line-height:1.7;max-width:480px;margin:14px auto 0">Earn points on every purchase, redeem for discounts, unlock exclusive perks as you level up.</p>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div style="background:#fff;border:1px solid var(--linen);border-radius:6px;padding:36px;text-align:center;position:relative;overflow:hidden;transition:all .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--stone)"></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:var(--stone);margin-bottom:16px">BRONZE</div>
+          <div style="width:64px;height:64px;background:linear-gradient(135deg,#c5bdb0,#a8a09a);border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-medal" style="font-size:1.6rem;color:#fff"></i></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--ink);margin-bottom:6px">0–499 pts</div>
+          <ul style="list-style:none;padding:0;text-align:left;margin-top:18px">
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;border-bottom:1px solid var(--linen);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>1 pt per ₹10 spent</li>
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;border-bottom:1px solid var(--linen);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>Birthday discount 5%</li>
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>Early access to sales</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="background:#fff;border:2px solid var(--caramel);border-radius:6px;padding:36px;text-align:center;position:relative;overflow:hidden;transition:all .3s;box-shadow:0 8px 30px rgba(184,146,74,.15)" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(184,146,74,.2)'" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 30px rgba(184,146,74,.15)'">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--caramel)"></div>
+          <div style="position:absolute;top:18px;right:18px;background:var(--caramel);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.1em;padding:4px 10px;border-radius:2px">POPULAR</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:var(--caramel);margin-bottom:16px">GOLD</div>
+          <div style="width:64px;height:64px;background:linear-gradient(135deg,#c8a94e,#b8924a);border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-star" style="font-size:1.6rem;color:#fff"></i></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--ink);margin-bottom:6px">500–1999 pts</div>
+          <ul style="list-style:none;padding:0;text-align:left;margin-top:18px">
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;border-bottom:1px solid var(--linen);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>1.5 pts per ₹10 spent</li>
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;border-bottom:1px solid var(--linen);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>Birthday discount 10%</li>
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;border-bottom:1px solid var(--linen);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>Free shipping always</li>
+            <li style="font-size:.84rem;color:var(--ink60);padding:6px 0;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--caramel)"></i>Priority customer support</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div style="background:var(--ink);border-radius:6px;padding:36px;text-align:center;position:relative;overflow:hidden;transition:all .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 20px 50px rgba(26,23,20,.25)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--rust)"></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;color:var(--rust);margin-bottom:16px">PLATINUM</div>
+          <div style="width:64px;height:64px;background:linear-gradient(135deg,#c0422a,#8a2d1a);border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-crown" style="font-size:1.6rem;color:#fff"></i></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#fff;margin-bottom:6px">2000+ pts</div>
+          <ul style="list-style:none;padding:0;text-align:left;margin-top:18px">
+            <li style="font-size:.84rem;color:rgba(255,255,255,.6);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--rust)"></i>2 pts per ₹10 spent</li>
+            <li style="font-size:.84rem;color:rgba(255,255,255,.6);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--rust)"></i>Birthday discount 20%</li>
+            <li style="font-size:.84rem;color:rgba(255,255,255,.6);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--rust)"></i>Exclusive drops &amp; invites</li>
+            <li style="font-size:.84rem;color:rgba(255,255,255,.6);padding:6px 0;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-check" style="color:var(--rust)"></i>Dedicated account manager</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="text-center"><a href="#" class="btn-d">Join Rewards — It's Free <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STYLE BLOG / TIPS
+══════════════════════════════════════════ -->
+<section style="padding:100px 0;background:#fff">
+  <div class="container">
+    <div class="row mb-5 align-items-end">
+      <div class="col-lg-7"><div class="lbl">From the Journal</div><h2 class="dtitle">Style Tips &<br>Latest Drops</h2></div>
+      <div class="col-lg-5 text-lg-end mt-3 mt-lg-0"><a href="#" class="btn-o">View All Articles <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+    </div>
+    <div class="row g-4">
+      <!-- Blog 1 -->
+      <div class="col-md-4">
+        <a href="#" style="text-decoration:none;display:block" class="blog-card">
+          <div style="border-radius:4px;overflow:hidden;margin-bottom:22px;position:relative">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80&fit=crop" alt="Blog 1" style="width:100%;height:240px;object-fit:cover;display:block;transition:transform .5s"/>
+            <div style="position:absolute;top:16px;left:16px;background:var(--rust);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px">Footwear</div>
+          </div>
+          <div style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink30);margin-bottom:8px">May 10, 2026 &nbsp;·&nbsp; 4 min read</div>
+          <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;color:var(--ink);line-height:1.1;margin-bottom:10px;transition:color .2s">How to Style White Sneakers for Every Occasion</h5>
+          <p style="font-size:.85rem;color:var(--ink60);line-height:1.7">White sneakers are the most versatile shoe you'll ever own. Here's how to rock them from the gym to dinner.</p>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)">Read More <i class="fa-solid fa-arrow-right fa-sm"></i></div>
+        </a>
+      </div>
+      <!-- Blog 2 -->
+      <div class="col-md-4">
+        <a href="#" style="text-decoration:none;display:block">
+          <div style="border-radius:4px;overflow:hidden;margin-bottom:22px;position:relative">
+            <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80&fit=crop" alt="Blog 2" style="width:100%;height:240px;object-fit:cover;display:block;transition:transform .5s"/>
+            <div style="position:absolute;top:16px;left:16px;background:var(--caramel);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px">Apparel</div>
+          </div>
+          <div style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink30);margin-bottom:8px">May 5, 2026 &nbsp;·&nbsp; 3 min read</div>
+          <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;color:var(--ink);line-height:1.1;margin-bottom:10px">The Oversized Tee Trend That's Taking Over India</h5>
+          <p style="font-size:.85rem;color:var(--ink60);line-height:1.7">From college campuses to street corners — oversized tees are having a major moment. We break down why.</p>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)">Read More <i class="fa-solid fa-arrow-right fa-sm"></i></div>
+        </a>
+      </div>
+      <!-- Blog 3 -->
+      <div class="col-md-4">
+        <a href="#" style="text-decoration:none;display:block">
+          <div style="border-radius:4px;overflow:hidden;margin-bottom:22px;position:relative">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&fit=crop" alt="Blog 3" style="width:100%;height:240px;object-fit:cover;display:block;transition:transform .5s"/>
+            <div style="position:absolute;top:16px;left:16px;background:var(--ink);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:2px">Style Guide</div>
+          </div>
+          <div style="font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink30);margin-bottom:8px">April 28, 2026 &nbsp;·&nbsp; 6 min read</div>
+          <h5 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;color:var(--ink);line-height:1.1;margin-bottom:10px">10 Outfits You Can Build Around One Pair of Shoes</h5>
+          <p style="font-size:.85rem;color:var(--ink60);line-height:1.7">Maximum style, minimum wardrobe. We show you how one great shoe can anchor ten complete looks.</p>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)">Read More <i class="fa-solid fa-arrow-right fa-sm"></i></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SUSTAINABILITY PLEDGE
+══════════════════════════════════════════ -->
+<section style="padding:80px 0;background:var(--cream);border-top:1px solid var(--fog);border-bottom:1px solid var(--fog)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div style="border-radius:6px;overflow:hidden;height:360px">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700&q=80&fit=crop" alt="Sustainability" style="width:100%;height:100%;object-fit:cover"/>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="lbl">Planet First</div>
+        <h2 class="dtitle">Our Sustainability<br>Pledge</h2>
+        <p style="color:var(--ink60);font-size:.93rem;line-height:1.8;margin-top:16px">Every stitch, every sole — we're committed to reducing our footprint. From recycled packaging to ethical manufacturing, we make fashion that respects the earth.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px">
+          <div style="background:#fff;border:1px solid var(--linen);border-radius:4px;padding:20px">
+            <i class="fa-solid fa-recycle" style="color:var(--rust);font-size:1.3rem;margin-bottom:10px;display:block"></i>
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:4px">Recycled Packaging</div>
+            <div style="font-size:.78rem;color:var(--ink60)">100% of our boxes are made from recycled materials</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--linen);border-radius:4px;padding:20px">
+            <i class="fa-solid fa-seedling" style="color:var(--rust);font-size:1.3rem;margin-bottom:10px;display:block"></i>
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:4px">Carbon Neutral by 2027</div>
+            <div style="font-size:.78rem;color:var(--ink60)">On track to offset all our emissions within 2 years</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--linen);border-radius:4px;padding:20px">
+            <i class="fa-solid fa-hand-holding-heart" style="color:var(--rust);font-size:1.3rem;margin-bottom:10px;display:block"></i>
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:4px">Fair Wages</div>
+            <div style="font-size:.78rem;color:var(--ink60)">All our partners certified for fair labour practices</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--linen);border-radius:4px;padding:20px">
+            <i class="fa-solid fa-droplet-slash" style="color:var(--rust);font-size:1.3rem;margin-bottom:10px;display:block"></i>
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:4px">Low Water Use</div>
+            <div style="font-size:.78rem;color:var(--ink60)">60% less water in our dye and finishing processes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FAQ ACCORDION
+══════════════════════════════════════════ -->
+<section style="padding:100px 0;background:var(--snow)">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <div class="lbl">Got Questions?</div>
+        <h2 class="dtitle">Frequently<br>Asked</h2>
+        <p style="color:var(--ink60);font-size:.93rem;line-height:1.75;margin-top:16px;max-width:320px">Can't find your answer here? Our team is always on standby.</p>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px">
+          <a href="#" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linen);border-radius:4px;padding:16px 20px;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:600;transition:all .2s" onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'" onmouseout="this.style.borderColor='var(--linen)';this.style.color='var(--ink)'">
+            <i class="fa-solid fa-headset" style="color:var(--rust);width:20px"></i>Chat with Support
+          </a>
+          <a href="mailto:hello@stryde.in" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linen);border-radius:4px;padding:16px 20px;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:600;transition:all .2s" onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'" onmouseout="this.style.borderColor='var(--linen)';this.style.color='var(--ink)'">
+            <i class="fa-solid fa-envelope" style="color:var(--rust);width:20px"></i>Email Us
+          </a>
+          <a href="tel:+911800000000" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--linen);border-radius:4px;padding:16px 20px;text-decoration:none;color:var(--ink);font-size:.84rem;font-weight:600;transition:all .2s" onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'" onmouseout="this.style.borderColor='var(--linen)';this.style.color='var(--ink)'">
+            <i class="fa-solid fa-phone" style="color:var(--rust);width:20px"></i>1800-000-0000 (Free)
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;margin-bottom:10px;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">How long does delivery take?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">Standard delivery takes 3–5 business days across India. Express delivery (1–2 days) is available for metro cities at ₹99. Orders above ₹999 always get free standard shipping.</div></div>
+          </div>
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;margin-bottom:10px;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What is the return policy?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">We offer a 30-day hassle-free return and exchange policy. Items must be unworn with original tags. Initiate your return from your account dashboard and we'll arrange a free pickup.</div></div>
+          </div>
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;margin-bottom:10px;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Are all products 100% authentic?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">Absolutely. Every product on STRYDE is sourced directly from authorised brand distributors or manufactured in-house under strict quality control. We have a zero-tolerance policy for counterfeits.</div></div>
+          </div>
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;margin-bottom:10px;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">How do I track my order?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">Once your order ships, you'll receive an email and SMS with a tracking link. You can also track in real-time from your STRYDE account under "My Orders", or via our mobile app.</div></div>
+          </div>
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;margin-bottom:10px;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">What payment methods are accepted?</button></h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">We accept all major credit/debit cards, UPI (GPay, PhonePe, Paytm), Net Banking, EMI options, and Cash on Delivery for eligible pin codes. All transactions are SSL-encrypted.</div></div>
+          </div>
+          <div class="accordion-item" style="border:1px solid var(--linen);border-radius:4px!important;overflow:hidden">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" style="font-weight:700;font-size:.9rem;background:#fff;color:var(--ink);box-shadow:none" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">Can I change or cancel my order?</button></h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" style="font-size:.85rem;color:var(--ink60);line-height:1.75">Orders can be modified or cancelled within 2 hours of placing them. After that, your order enters processing. Contact our support team immediately and we'll do our best to accommodate your request.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RECENTLY VIEWED / YOU MAY ALSO LIKE
+══════════════════════════════════════════ -->
+<section style="padding:80px 0;background:var(--cream);border-top:1px solid var(--fog)">
+  <div class="container">
+    <div class="row mb-4 align-items-center">
+      <div class="col"><div class="lbl">Don't Miss Out</div><h2 class="dtitle" style="font-size:clamp(2rem,4vw,3.2rem)">You May Also Like</h2></div>
+      <div class="col-auto"><a href="#" class="btn-o" style="padding:10px 22px;font-size:.7rem">See All <i class="fa-solid fa-arrow-right fa-sm"></i></a></div>
+    </div>
+    <!-- Horizontal scroll strip -->
+    <div style="display:flex;gap:20px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none" id="recScroll">
+      <!-- rec cards -->
+      <div style="flex:0 0 220px;background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;transition:all .3s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="overflow:hidden;height:200px"><img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=300&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"/></div>
+        <div style="padding:14px"><div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px">Nike</div><div style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px">Air Runner Pro</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹4,299</div></div>
+      </div>
+      <div style="flex:0 0 220px;background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;transition:all .3s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="overflow:hidden;height:200px"><img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=300&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"/></div>
+        <div style="padding:14px"><div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px">Stryde</div><div style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px">Hoodie Classic</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹1,499</div></div>
+      </div>
+      <div style="flex:0 0 220px;background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;transition:all .3s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="overflow:hidden;height:200px"><img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=300&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"/></div>
+        <div style="padding:14px"><div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px">Adidas</div><div style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px">UltraBoost Lite</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹6,299</div></div>
+      </div>
+      <div style="flex:0 0 220px;background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;transition:all .3s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="overflow:hidden;height:200px"><img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=300&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"/></div>
+        <div style="padding:14px"><div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px">Stryde Premium</div><div style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px">Premium Polo</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹1,299</div></div>
+      </div>
+      <div style="flex:0 0 220px;background:#fff;border:1px solid var(--linen);border-radius:4px;overflow:hidden;transition:all .3s;cursor:pointer" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 30px rgba(26,23,20,.1)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="overflow:hidden;height:200px"><img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=300&q=80&fit=crop" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"/></div>
+        <div style="padding:14px"><div style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:4px">Puma</div><div style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px">Retro Racer Elite</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹5,499</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">STRY<span>DE</span></div>
+        <p class="footer-tagline">Premium footwear &amp; apparel for those who live with intention. Style, comfort, and quality — always.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-btn"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+        <div class="pay-chips">
+          <div class="pay-chip"><i class="fa-brands fa-cc-visa"></i></div>
+          <div class="pay-chip"><i class="fa-brands fa-cc-mastercard"></i></div>
+          <div class="pay-chip"><i class="fa-brands fa-google-pay"></i></div>
+          <div class="pay-chip"><i class="fa-brands fa-cc-paypal"></i></div>
+          <div class="pay-chip" style="font-size:.65rem;font-weight:700;letter-spacing:.04em">UPI</div>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">New Arrivals</a></li><li><a href="#">Shoes</a></li><li><a href="#">T-Shirts</a></li><li><a href="#">Hoodies</a></li><li><a href="#">Sale</a></li><li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Shipping Policy</a></li><li><a href="#">Returns</a></li><li><a href="#">Track Order</a></li><li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Affiliates</a></li><li><a href="#">Blog</a></li><li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:hello@stryde.in"><i class="fa-regular fa-envelope me-2" style="color:var(--rust)"></i>hello@stryde.in</a></li>
+          <li><a href="tel:+911800000000"><i class="fa-solid fa-phone me-2" style="color:var(--rust)"></i>1800-000-0000</a></li>
+          <li style="margin-top:12px;font-size:.82rem;color:var(--ink60)"><i class="fa-solid fa-location-dot me-2" style="color:var(--rust)"></i>Lucknow, UP, India</li>
+          <li style="margin-top:8px;font-size:.78rem;color:var(--ink30)"><i class="fa-solid fa-clock me-1"></i>Mon–Sat, 9AM–7PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>© 2026 STRYDE. All rights reserved. Made with <i class="fa-solid fa-heart" style="color:var(--rust);font-size:.7rem"></i> in India.</p></div>
+        <div class="col-md-6 text-md-end mt-2 mt-md-0"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Policy</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade qv-modal" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" style="z-index:10"></button>
+        <div class="row g-0">
+          <div class="col-md-5"><img id="qvImg" class="qv-img" src="" alt=""/></div>
+          <div class="col-md-7">
+            <div class="qv-details">
+              <div class="qv-brand" id="qvBrand"></div>
+              <div class="qv-name" id="qvName"></div>
+              <div class="qv-price"><span id="qvPrice"></span>&nbsp;<span id="qvOld" style="font-size:1.1rem;color:var(--ink30);text-decoration:line-through;font-family:'DM Sans',sans-serif;font-weight:300"></span></div>
+              <div class="prod-stars" style="font-size:.8rem"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> <span style="color:var(--ink60)">(84 reviews)</span></div>
+              <div class="qv-label mt-3">Colour</div>
+              <div class="qv-color-row">
+                <div class="qv-swatch active" style="background:#1a1714"></div>
+                <div class="qv-swatch" style="background:#c0422a"></div>
+                <div class="qv-swatch" style="background:#b8924a"></div>
+                <div class="qv-swatch" style="background:#d4d4d4;border:1.5px solid #ccc"></div>
+              </div>
+              <div class="qv-label">Size</div>
+              <div class="size-pills">
+                <button class="size-pill" onclick="pickSize(this)">XS</button>
+                <button class="size-pill active" onclick="pickSize(this)">S</button>
+                <button class="size-pill" onclick="pickSize(this)">M</button>
+                <button class="size-pill" onclick="pickSize(this)">L</button>
+                <button class="size-pill" onclick="pickSize(this)">XL</button>
+                <button class="size-pill" onclick="pickSize(this)">XXL</button>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:4px">
+                <button class="btn-r" style="flex:1;justify-content:center;border:none;cursor:pointer" onclick="addToCartFromQV()"><i class="fa-solid fa-bag-shopping"></i>Add to Cart</button>
+                <button class="btn-o" style="padding:14px 16px;cursor:pointer" onclick="toggleWishQV(this)"><i class="fa-regular fa-heart"></i></button>
+              </div>
+              <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--linen)">
+                <div style="display:flex;gap:20px;flex-wrap:wrap">
+                  <div style="font-size:.76rem;color:var(--ink60);display:flex;align-items:center;gap:6px"><i class="fa-solid fa-truck-fast" style="color:var(--rust)"></i>Free delivery on this item</div>
+                  <div style="font-size:.76rem;color:var(--ink60);display:flex;align-items:center;gap:6px"><i class="fa-solid fa-rotate-left" style="color:var(--rust)"></i>30-day returns</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     STICKY CART DRAWER
+══════════════════════════════════════════ -->
+<div id="cartDrawer" style="position:fixed;top:0;right:-420px;width:400px;height:100vh;background:#fff;z-index:2000;box-shadow:-8px 0 40px rgba(26,23,20,.12);transition:right .35s cubic-bezier(.25,.46,.45,.94);display:flex;flex-direction:column;max-width:100vw">
+  <div style="padding:24px 28px;border-bottom:1px solid var(--linen);display:flex;align-items:center;justify-content:space-between">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.06em">Your Cart <span style="font-size:1rem;color:var(--ink60);font-family:'DM Sans',sans-serif;font-weight:400">(3 items)</span></div>
+    <button onclick="closeCart()" style="background:transparent;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .2s" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='transparent'"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:20px 28px">
+    <!-- Cart Item 1 -->
+    <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--linen)">
+      <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=120&q=80&fit=crop" style="width:80px;height:80px;object-fit:cover;border-radius:4px;border:1px solid var(--linen)"/>
+      <div style="flex:1">
+        <div style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);margin-bottom:3px">Nike</div>
+        <div style="font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:6px">Air Runner Pro X</div>
+        <div style="font-size:.78rem;color:var(--ink60);margin-bottom:10px">Size: UK 9 &nbsp;·&nbsp; Black</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:0;border:1px solid var(--fog);border-radius:2px;overflow:hidden">
+            <button onclick="changeQty(this,-1)" style="width:30px;height:30px;background:var(--cream);border:none;cursor:pointer;font-size:.9rem;transition:background .2s" onmouseover="this.style.background='var(--fog)'" onmouseout="this.style.background='var(--cream)'">−</button>
+            <span style="width:34px;text-align:center;font-size:.84rem;font-weight:700">1</span>
+            <button onclick="changeQty(this,1)" style="width:30px;height:30px;background:var(--cream);border:none;cursor:pointer;font-size:.9rem;transition:background .2s" onmouseover="this.style.background='var(--fog)'" onmouseout="this.style.background='var(--cream)'">+</button>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹4,299</div>
+        </div>
+      </div>
+      <button style="background:transparent;border:none;cursor:pointer;color:var(--ink30);font-size:.8rem;align-self:flex-start;transition:color .2s" onmouseover="this.style.color='var(--rust)'" onmouseout="this.style.color='var(--ink30)'"><i class="fa-solid fa-trash-can"></i></button>
+    </div>
+    <!-- Cart Item 2 -->
+    <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--linen)">
+      <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=120&q=80&fit=crop" style="width:80px;height:80px;object-fit:cover;border-radius:4px;border:1px solid var(--linen)"/>
+      <div style="flex:1">
+        <div style="font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel);margin-bottom:3px">Stryde Original</div>
+        <div style="font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:6px">Classic Oversized Tee</div>
+        <div style="font-size:.78rem;color:var(--ink60);margin-bottom:10px">Size: L &nbsp;·&nbsp; White</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:0;border:1px solid var(--fog);border-radius:2px;overflow:hidden">
+            <button onclick="changeQty(this,-1)" style="width:30px;height:30px;background:var(--cream);border:none;cursor:pointer;font-size:.9rem" onmouseover="this.style.background='var(--fog)'" onmouseout="this.style.background='var(--cream)'">−</button>
+            <span style="width:34px;text-align:center;font-size:.84rem;font-weight:700">2</span>
+            <button onclick="changeQty(this,1)" style="width:30px;height:30px;background:var(--cream);border:none;cursor:pointer;font-size:.9rem" onmouseover="this.style.background='var(--fog)'" onmouseout="this.style.background='var(--cream)'">+</button>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--ink)">₹1,798</div>
+        </div>
+      </div>
+      <button style="background:transparent;border:none;cursor:pointer;color:var(--ink30);font-size:.8rem;align-self:flex-start;transition:color .2s" onmouseover="this.style.color='var(--rust)'" onmouseout="this.style.color='var(--ink30)'"><i class="fa-solid fa-trash-can"></i></button>
+    </div>
+    <!-- Promo input -->
+    <div style="padding:18px 0;border-bottom:1px solid var(--linen)">
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:10px">Promo Code</div>
+      <div style="display:flex;gap:8px">
+        <input type="text" placeholder="Enter code…" style="flex:1;border:1.5px solid var(--fog);border-radius:2px;padding:10px 14px;font-size:.84rem;font-family:'DM Sans',sans-serif;outline:none;color:var(--ink)" onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--fog)'"/>
+        <button onclick="applyPromo()" style="background:var(--ink);color:#fff;border:none;padding:10px 18px;border-radius:2px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--rust)'" onmouseout="this.style.background='var(--ink)'">Apply</button>
+      </div>
+    </div>
+  </div>
+  <!-- Cart Footer -->
+  <div style="padding:22px 28px;border-top:1px solid var(--linen);background:var(--snow)">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.84rem;color:var(--ink60)"><span>Subtotal</span><span>₹6,097</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:.84rem;color:var(--ink60)"><span>Shipping</span><span style="color:green;font-weight:600">FREE</span></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:20px;font-size:1rem;font-weight:700;color:var(--ink);padding-top:12px;border-top:1px solid var(--fog)"><span>Total</span><span style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em">₹6,097</span></div>
+    <button class="btn-r" style="width:100%;justify-content:center;border:none;cursor:pointer;font-size:.8rem">Proceed to Checkout <i class="fa-solid fa-arrow-right fa-sm"></i></button>
+    <button onclick="closeCart()" style="width:100%;background:transparent;border:none;cursor:pointer;margin-top:10px;font-size:.76rem;color:var(--ink60);letter-spacing:.1em;text-transform:uppercase;text-decoration:underline">Continue Shopping</button>
+  </div>
+</div>
+<div id="cartOverlay" onclick="closeCart()" style="display:none;position:fixed;inset:0;background:rgba(10,8,6,.4);z-index:1999;backdrop-filter:blur(3px)"></div>
+
+<!-- ══════════════════════════════════════════
+     SEARCH OVERLAY
+══════════════════════════════════════════ -->
+<div id="searchOverlay" style="display:none;position:fixed;inset:0;background:rgba(250,250,248,.97);z-index:3000;align-items:flex-start;justify-content:center;padding:80px 24px 40px;backdrop-filter:blur(10px)">
+  <div style="width:100%;max-width:680px">
+    <div style="display:flex;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:32px">
+      <i class="fa-solid fa-magnifying-glass" style="font-size:1.2rem;color:var(--ink60);margin-right:16px"></i>
+      <input id="searchInput" type="text" placeholder="Search shoes, t-shirts, brands…" style="flex:1;background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:1.4rem;color:var(--ink)" oninput="filterSearch(this.value)"/>
+      <button onclick="closeSearch()" style="background:transparent;border:none;font-size:1.2rem;cursor:pointer;color:var(--ink60);margin-left:16px"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="margin-bottom:24px">
+      <div style="font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink30);margin-bottom:12px">Trending Searches</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px" id="trendingTags">
+        <span onclick="setSearch('Nike Air')" style="background:var(--linen);color:var(--ink);font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--rust)';this.style.color='#fff'" onmouseout="this.style.background='var(--linen)';this.style.color='var(--ink)'">Nike Air</span>
+        <span onclick="setSearch('Oversized Tee')" style="background:var(--linen);color:var(--ink);font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--rust)';this.style.color='#fff'" onmouseout="this.style.background='var(--linen)';this.style.color='var(--ink)'">Oversized Tee</span>
+        <span onclick="setSearch('Adidas')" style="background:var(--linen);color:var(--ink);font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--rust)';this.style.color='#fff'" onmouseout="this.style.background='var(--linen)';this.style.color='var(--ink)'">Adidas</span>
+        <span onclick="setSearch('White Sneakers')" style="background:var(--linen);color:var(--ink);font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--rust)';this.style.color='#fff'" onmouseout="this.style.background='var(--linen)';this.style.color='var(--ink)'">White Sneakers</span>
+        <span onclick="setSearch('Polo T-Shirt')" style="background:var(--linen);color:var(--ink);font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--rust)';this.style.color='#fff'" onmouseout="this.style.background='var(--linen)';this.style.color='var(--ink)'">Polo T-Shirt</span>
+        <span onclick="setSearch('Sale')" style="background:var(--rust);color:#fff;font-size:.8rem;padding:7px 16px;border-radius:20px;cursor:pointer">🔥 Sale</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink30);margin-bottom:16px">Quick Results</div>
+      <div style="display:flex;flex-direction:column;gap:12px" id="searchResults">
+        <div style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--linen);border-radius:4px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='transparent'">
+          <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=80&q=80&fit=crop" style="width:48px;height:48px;object-fit:cover;border-radius:3px"/>
+          <div><div style="font-size:.88rem;font-weight:600;color:var(--ink)">Air Runner Pro X</div><div style="font-size:.76rem;color:var(--ink60)">Nike · Shoes</div></div>
+          <div style="margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--rust)">₹4,299</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:12px;border:1px solid var(--linen);border-radius:4px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--cream)'" onmouseout="this.style.background='transparent'">
+          <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=80&q=80&fit=crop" style="width:48px;height:48px;object-fit:cover;border-radius:3px"/>
+          <div><div style="font-size:.88rem;font-weight:600;color:var(--ink)">Classic Oversized Tee</div><div style="font-size:.76rem;color:var(--ink60)">Stryde · T-Shirts</div></div>
+          <div style="margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--rust)">₹899</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     LIVE CHAT BUBBLE
+══════════════════════════════════════════ -->
+<div id="chatBubble" style="position:fixed;bottom:90px;right:28px;z-index:800">
+  <div id="chatPanel" style="display:none;position:absolute;bottom:64px;right:0;width:300px;background:#fff;border:1px solid var(--linen);border-radius:8px;box-shadow:var(--shadow-md);overflow:hidden">
+    <div style="background:var(--ink);padding:18px 20px;display:flex;align-items:center;gap:12px">
+      <div style="width:36px;height:36px;background:var(--rust);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem"><i class="fa-solid fa-headset"></i></div>
+      <div><div style="color:#fff;font-weight:700;font-size:.88rem">STRYDE Support</div><div style="color:rgba(255,255,255,.5);font-size:.72rem">Typically replies in &lt;5 min</div></div>
+      <button onclick="toggleChat()" style="margin-left:auto;background:transparent;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1rem"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div style="padding:20px;height:180px;overflow-y:auto;background:var(--snow)">
+      <div style="background:#fff;border:1px solid var(--linen);border-radius:8px 8px 8px 0;padding:12px 14px;font-size:.84rem;color:var(--ink);max-width:80%;margin-bottom:10px">
+        👋 Hi! Welcome to STRYDE. How can we help you today?
+      </div>
+      <div style="background:var(--rust);border-radius:8px 8px 0 8px;padding:12px 14px;font-size:.84rem;color:#fff;max-width:80%;margin-left:auto">
+        Hi, I have a question about sizing.
+      </div>
+    </div>
+    <div style="padding:14px;border-top:1px solid var(--linen);display:flex;gap:8px">
+      <input type="text" placeholder="Type a message…" style="flex:1;border:1.5px solid var(--fog);border-radius:20px;padding:8px 14px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none" onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--fog)'"/>
+      <button style="background:var(--rust);color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+  <button onclick="toggleChat()" style="width:52px;height:52px;background:var(--rust);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:1.1rem;box-shadow:0 6px 20px rgba(192,66,42,.4);transition:all .25s;display:flex;align-items:center;justify-content:center" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform=''">
+    <i class="fa-solid fa-comment-dots" id="chatIcon"></i>
+  </button>
+  <span style="position:absolute;top:-4px;right:-4px;background:green;width:14px;height:14px;border-radius:50%;border:2px solid #fff"></span>
+</div>
+
+<!-- ══════════════════════════════════════════
+     COOKIE BANNER
+══════════════════════════════════════════ -->
+<div id="cookieBanner" style="position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linen);padding:18px 24px;z-index:1500;box-shadow:0 -4px 20px rgba(26,23,20,.08);display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+  <i class="fa-solid fa-cookie-bite" style="color:var(--caramel);font-size:1.4rem;flex-shrink:0"></i>
+  <p style="flex:1;font-size:.82rem;color:var(--ink60);margin:0;min-width:200px">We use cookies to enhance your shopping experience, personalise content, and analyse traffic. <a href="#" style="color:var(--rust);text-decoration:underline">Learn more</a></p>
+  <div style="display:flex;gap:10px;flex-shrink:0">
+    <button onclick="acceptCookies()" style="background:var(--ink);color:#fff;border:none;padding:10px 22px;border-radius:2px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s" onmouseover="this.style.background='var(--rust)'" onmouseout="this.style.background='var(--ink)'">Accept All</button>
+    <button onclick="document.getElementById('cookieBanner').style.display='none'" style="background:transparent;color:var(--ink60);border:1.5px solid var(--fog);padding:10px 22px;border-radius:2px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--ink)';this.style.color='var(--ink)'" onmouseout="this.style.borderColor='var(--fog)';this.style.color='var(--ink60)'">Manage</button>
+  </div>
+</div>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-chevron-up"></i></button>
+<div class="toast-msg" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', scrollY > 50);
+    document.getElementById('backToTop').classList.toggle('visible', scrollY > 400);
+  });
+
+  document.querySelectorAll('#filterTabs .filter-tab').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#filterTabs .filter-tab').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const f = this.dataset.filter;
+      document.querySelectorAll('.product-item').forEach(item => {
+        const show = f === 'all' || (item.dataset.cat || '').includes(f);
+        item.style.display = show ? '' : 'none';
+        if (show) item.style.animation = 'fadeUp .38s ease both';
+      });
+    });
+  });
+
+  function switchGuide(btn, type) {
+    document.querySelectorAll('.size-section .filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('shoesGuide').classList.toggle('d-none', type !== 'shoes');
+    document.getElementById('shirtsGuide').classList.toggle('d-none', type !== 'shirts');
+  }
+
+  let totalSec = 8*3600 + 34*60 + 22;
+  setInterval(() => {
+    if (totalSec <= 0) return;
+    totalSec--;
+    document.getElementById('cdH').textContent = String(Math.floor(totalSec/3600)).padStart(2,'0');
+    document.getElementById('cdM').textContent = String(Math.floor((totalSec%3600)/60)).padStart(2,'0');
+    document.getElementById('cdS').textContent = String(totalSec%60).padStart(2,'0');
+  }, 1000);
+
+  let cartCount = 3;
+  function addToCart(btn) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+    btn.style.background = 'var(--caramel)';
+    setTimeout(() => { btn.innerHTML = '<i class="fa-solid fa-plus"></i>'; btn.style.background = ''; }, 1300);
+    showToast('✓ Added to cart!');
+  }
+  function addToCartFromQV() {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    bootstrap.Modal.getInstance(document.getElementById('quickViewModal')).hide();
+    showToast('✓ Added to cart!');
+  }
+
+  function toggleWish(btn) {
+    const icon = btn.querySelector('i');
+    const isOn = icon.classList.contains('fa-solid');
+    icon.classList.toggle('fa-regular', isOn);
+    icon.classList.toggle('fa-solid', !isOn);
+    icon.style.color = !isOn ? 'var(--rust)' : '';
+    showToast(!isOn ? '♥ Added to Wishlist' : '♡ Removed from Wishlist');
+  }
+  function toggleWishQV(btn) {
+    const icon = btn.querySelector('i');
+    const isOn = icon.classList.contains('fa-solid');
+    icon.classList.toggle('fa-regular', isOn);
+    icon.classList.toggle('fa-solid', !isOn);
+    showToast(!isOn ? '♥ Wishlisted!' : '♡ Removed');
+  }
+
+  function openQV(name, brand, price, oldPrice, img) {
+    document.getElementById('qvImg').src = img;
+    document.getElementById('qvName').textContent = name;
+    document.getElementById('qvBrand').textContent = brand;
+    document.getElementById('qvPrice').textContent = price;
+    document.getElementById('qvOld').textContent = oldPrice;
+    new bootstrap.Modal(document.getElementById('quickViewModal')).show();
+  }
+  function pickSize(btn) {
+    document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.querySelectorAll('.qv-swatch').forEach(s => {
+    s.addEventListener('click', function() {
+      document.querySelectorAll('.qv-swatch').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  function subscribeNL() {
+    const v = document.getElementById('nlEmail').value.trim();
+    if (!v || !v.includes('@')) { showToast('⚠ Enter a valid email address.'); return; }
+    showToast('🎉 Welcome to STRYDE! Check your inbox.');
+    document.getElementById('nlEmail').value = '';
+  }
+
+  let toastT;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  document.querySelectorAll('.prod-swatches .swatch').forEach(s => {
+    s.addEventListener('click', function(e) {
+      e.stopPropagation();
+      this.closest('.prod-swatches').querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* ── CART DRAWER ── */
+  function openCart() {
+    document.getElementById('cartDrawer').style.right = '0';
+    document.getElementById('cartOverlay').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    document.getElementById('cartDrawer').style.right = '-420px';
+    document.getElementById('cartOverlay').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  document.querySelector('.nav-icons a[title="Cart"]').addEventListener('click', e => { e.preventDefault(); openCart(); });
+
+  /* ── SEARCH OVERLAY ── */
+  function openSearch() {
+    document.getElementById('searchOverlay').style.display = 'flex';
+    setTimeout(() => document.getElementById('searchInput').focus(), 80);
+  }
+  function closeSearch() { document.getElementById('searchOverlay').style.display = 'none'; }
+  document.querySelector('.nav-icons a[title="Search"]').addEventListener('click', e => { e.preventDefault(); openSearch(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); closeCart(); } });
+  function setSearch(val) { document.getElementById('searchInput').value = val; document.getElementById('searchInput').focus(); }
+
+  /* ── QTY BUTTONS ── */
+  function changeQty(btn, delta) {
+    const span = btn.parentElement.querySelector('span');
+    let q = parseInt(span.textContent) + delta;
+    if (q < 1) q = 1;
+    span.textContent = q;
+  }
+
+  /* ── PROMO CODE ── */
+  function applyPromo() { showToast('🎉 Code STRYDE20 applied — 20% off!'); }
+
+  /* ── VIDEO MODAL ── */
+  function openVideoModal() {
+    document.getElementById('videoModal').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeVideoModal() {
+    document.getElementById('videoModal').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  /* ── LIVE CHAT ── */
+  let chatOpen = false;
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chatPanel').style.display = chatOpen ? 'block' : 'none';
+  }
+
+  /* ── COOKIE BANNER ── */
+  function acceptCookies() {
+    document.getElementById('cookieBanner').style.display = 'none';
+    showToast('🍪 Preferences saved. Thank you!');
+  }
+  setTimeout(() => {
+    const cb = document.getElementById('cookieBanner');
+    if (cb) cb.style.display = 'none';
+  }, 30000);
+
+  /* ── SCROLL REVEAL on sections ── */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.animation = 'fadeUp .6s ease both'; observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => { s.style.opacity = '1'; observer.observe(s); });
+</script>
+</body>
+</html>

@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THREDZ – Premium Apparel India</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --cream: #faf8f5;
+      --warm-white: #ffffff;
+      --charcoal: #1a1a1a;
+      --soft-black: #2c2c2c;
+      --accent: #c8a96e;
+      --accent-dark: #a8893e;
+      --blush: #f0e8dc;
+      --muted: #7a7a7a;
+      --border: #e8e2d9;
+      --badge-red: #e05c5c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── TOP BAR ─── */
+    .top-bar {
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .top-bar span { color: var(--accent); }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--charcoal) !important;
+      letter-spacing: -0.02em;
+    }
+    .navbar-brand span { color: var(--accent); }
+    .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--soft-black) !important;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 14px !important;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--accent) !important; }
+    .navbar-icons a {
+      color: var(--charcoal);
+      font-size: 1.1rem;
+      margin-left: 18px;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .navbar-icons a:hover { color: var(--accent); }
+    .cart-badge {
+      position: absolute;
+      top: -7px;
+      right: -9px;
+      background: var(--badge-red);
+      color: #fff;
+      font-size: 0.6rem;
+      border-radius: 50%;
+      width: 17px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(135deg, #faf8f5 50%, #f0e8dc 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--charcoal);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--charcoal);
+      margin-bottom: 22px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .btn-primary-custom {
+      background: var(--charcoal);
+      color: #fff;
+      border: 2px solid var(--charcoal);
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary-custom:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(200,169,110,0.35);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      color: var(--charcoal);
+      border: 2px solid var(--border);
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline-custom:hover {
+      border-color: var(--charcoal);
+      color: var(--charcoal);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .hero-image-grid {
+      position: relative;
+      height: 540px;
+    }
+    .hero-img-main {
+      position: absolute;
+      top: 0;
+      left: 40px;
+      width: 280px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 20px 20px 100px 20px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.14);
+    }
+    .hero-img-secondary {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px 100px 20px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+    .hero-badge-float {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+      z-index: 5;
+      min-width: 160px;
+    }
+    .float-badge-title { font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .float-badge-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .float-badge-sub { font-size: 0.7rem; color: var(--accent); font-weight: 600; }
+
+    /* ─── CATEGORIES ─── */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .cat-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+    }
+    .cat-card img {
+      width: 100%;
+      transition: transform 0.6s ease;
+    }
+    .cat-card:hover img { transform: scale(1.06); }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(26,26,26,0.75) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .cat-count {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+    .cat-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .cat-tall { height: 500px; }
+    .cat-short { height: 240px; }
+    .cat-tall img, .cat-short img { height: 100%; object-fit: cover; }
+
+    /* ─── PRODUCTS ─── */
+    .product-card {
+      background: var(--warm-white);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    }
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 300px;
+      background: var(--blush);
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-new { background: var(--charcoal); color: #fff; }
+    .badge-sale { background: var(--badge-red); color: #fff; }
+    .badge-hot { background: var(--accent); color: #fff; }
+    .product-actions {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s;
+    }
+    .product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+    .action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--warm-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+    .action-btn:hover { background: var(--charcoal); color: #fff; }
+    .product-body { padding: 18px; }
+    .product-brand {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .price-current {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+    .price-old {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .price-off {
+      font-size: 0.75rem;
+      color: var(--badge-red);
+      font-weight: 600;
+    }
+    .size-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .size-chip {
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .btn-add-cart {
+      width: 100%;
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-add-cart:hover { background: var(--accent); }
+
+    /* ─── OFFER BANNER ─── */
+    .offer-banner {
+      background: var(--charcoal);
+      border-radius: 24px;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-banner::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.15);
+    }
+    .offer-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: rgba(200,169,110,0.08);
+    }
+    .offer-eyebrow { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+    .offer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .offer-title em { color: var(--accent); font-style: italic; }
+    .offer-text { color: rgba(255,255,255,0.65); font-size: 1rem; }
+    .countdown { display: flex; gap: 16px; margin-top: 30px; }
+    .count-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      min-width: 70px;
+    }
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .count-label { font-size: 0.68rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+    .offer-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      opacity: 0.85;
+    }
+
+    /* ─── FEATURES ─── */
+    .feature-card {
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 18px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+    .feature-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+    .feature-text { font-size: 0.87rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonial-card {
+      background: var(--warm-white);
+      border-radius: 18px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+    .stars { color: #f5a623; font-size: 0.9rem; margin-bottom: 14px; }
+    .testimonial-text { font-size: 0.95rem; color: var(--soft-black); line-height: 1.75; font-style: italic; margin-bottom: 20px; }
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-loc { font-size: 0.8rem; color: var(--muted); }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 12px;
+    }
+
+    /* ─── BRANDS STRIP ─── */
+    .brands-strip {
+      background: var(--warm-white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-item {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--border);
+      letter-spacing: -0.02em;
+      padding: 28px 20px;
+      transition: color 0.3s;
+    }
+    .brand-item:hover { color: var(--accent); }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter-wrap {
+      background: var(--blush);
+      border-radius: 24px;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .newsletter-input-group {
+      max-width: 460px;
+      margin: 24px auto 0;
+      display: flex;
+      background: var(--warm-white);
+      border-radius: 50px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+    .newsletter-input-group input {
+      border: none;
+      outline: none;
+      flex: 1;
+      padding: 14px 22px;
+      font-size: 0.9rem;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .newsletter-input-group button {
+      background: var(--charcoal);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      margin: 4px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter-input-group button:hover { background: var(--accent); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.75);
+      padding: 70px 0 30px;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .footer-brand span { color: var(--accent); }
+    footer p { font-size: 0.88rem; line-height: 1.8; }
+    .footer-heading {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    footer ul { list-style: none; padding: 0; }
+    footer ul li { margin-bottom: 10px; }
+    footer ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    footer ul li a:hover { color: var(--accent); }
+    .social-icons { display: flex; gap: 12px; margin-top: 20px; }
+    .social-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .social-icon:hover { background: var(--accent); color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 50px;
+      padding-top: 26px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .payment-icons { display: flex; gap: 10px; }
+    .pay-icon {
+      background: rgba(255,255,255,0.08);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── UTILITIES ─── */
+    .section-py { padding: 90px 0; }
+
+    /* ─── TICKER ─── */
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── OCCASION PILLS ─── */
+    .occasion-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 26px 16px;
+      border-radius: 18px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .occasion-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(200,169,110,0.18);
+    }
+    .occ-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent);
+      transition: all 0.3s;
+    }
+    .occasion-pill:hover .occ-icon { background: var(--charcoal); color: var(--accent); }
+    .occ-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── INSTAGRAM GRID ─── */
+    .insta-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .insta-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .insta-card:hover img { transform: scale(1.08); }
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(200,169,110,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .insta-card:hover .insta-overlay { opacity: 1; }
+
+    /* ─── SIZE GUIDE BANNER ─── */
+    .size-guide-banner {
+      background: var(--blush);
+      border-radius: 20px;
+      padding: 44px 48px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 60px 0 40px; }
+      .hero-image-grid { height: 340px; margin-top: 40px; }
+      .hero-img-main { width: 190px; height: 270px; left: 10px; }
+      .hero-img-secondary { width: 150px; height: 200px; }
+      .offer-banner { padding: 36px 24px; }
+      .hero-stats { gap: 24px; }
+      .countdown { gap: 10px; }
+      .count-box { min-width: 58px; padding: 10px 14px; }
+      .size-guide-banner { padding: 28px 20px; }
+      .insta-card img { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <i class="fa-solid fa-truck-fast me-2"></i>
+  FREE shipping on orders above <span>₹999</span> &nbsp;|&nbsp;
+  Use code <span>THREDZ15</span> for 15% off your first order
+  &nbsp;|&nbsp; COD available across India <i class="fa-solid fa-indian-rupee-sign ms-2"></i>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">THREDZ<span>.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <i class="fa-solid fa-bars" style="color:var(--charcoal)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#">New In</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">T-Shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Shirts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Hoodies</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Sale <span style="color:var(--badge-red)">🔥</span></a></li>
+      </ul>
+      <div class="navbar-icons d-flex align-items-center">
+        <a href="#"><i class="fa-regular fa-magnifying-glass"></i></a>
+        <a href="#"><i class="fa-regular fa-heart"></i></a>
+        <a href="#" style="position:relative">
+          <i class="fa-regular fa-bag-shopping"></i>
+          <span class="cart-badge">3</span>
+        </a>
+        <a href="#"><i class="fa-regular fa-circle-user"></i></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <div class="reveal">
+          <div class="hero-eyebrow">
+            <i class="fa-solid fa-bolt"></i> New Summer Collection 2025
+          </div>
+          <h1 class="hero-title">
+            Wear What<br>
+            <em>Defines</em><br>
+            You.
+          </h1>
+          <p class="hero-sub">
+            Premium quality shirts, t-shirts & hoodies crafted for the modern Indian wardrobe.
+            Bold fits. Clean cuts. Effortless style — delivered to your door.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#" class="btn-primary-custom">
+              Shop Now <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#" class="btn-outline-custom">
+              <i class="fa-regular fa-play-circle"></i> Watch Lookbook
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">12K+</div>
+              <div class="stat-label">Happy Customers</div>
+            </div>
+            <div>
+              <div class="stat-num">250+</div>
+              <div class="stat-label">Styles Available</div>
+            </div>
+            <div>
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Average Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-image-grid reveal">
+          <img class="hero-img-main" src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80" alt="Hoodie model"/>
+          <img class="hero-img-secondary" src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=500&q=80" alt="Shirt model"/>
+          <div class="hero-badge-float">
+            <div class="float-badge-title">Today's Deal</div>
+            <div class="float-badge-val">Flat ₹500 Off</div>
+            <div class="float-badge-sub">On orders above ₹2499</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS STRIP -->
+<div class="brands-strip">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col brand-item">URBAN CLASSIC</div>
+      <div class="col brand-item">STREET LUXE</div>
+      <div class="col brand-item">THREADCO</div>
+      <div class="col brand-item">INDIE WEARS</div>
+      <div class="col brand-item d-none d-md-block">WOVEN ERA</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section-py">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Browse by Category</div>
+      <h2 class="section-title">Shop the <em style="font-style:italic;color:var(--accent)">Collection</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <a href="#" class="cat-card cat-tall reveal">
+          <img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?w=700&q=80" alt="Hoodies"/>
+          <div class="cat-overlay">
+            <div class="cat-count">48 Styles</div>
+            <div class="cat-name">Hoodies &<br>Sweatshirts</div>
+            <div class="cat-cta mt-2">Shop Now <i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <div class="row g-4 h-100">
+          <div class="col-12">
+            <a href="#" class="cat-card cat-short reveal">
+              <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700&q=80" alt="T-Shirts"/>
+              <div class="cat-overlay">
+                <div class="cat-count">120 Styles</div>
+                <div class="cat-name">T-Shirts</div>
+                <div class="cat-cta mt-1">Shop Now <i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+          </div>
+          <div class="col-12">
+            <a href="#" class="cat-card cat-short reveal">
+              <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&q=80" alt="Shirts"/>
+              <div class="cat-overlay">
+                <div class="cat-count">85 Styles</div>
+                <div class="cat-name">Shirts</div>
+                <div class="cat-cta mt-1">Shop Now <i class="fa-solid fa-arrow-right"></i></div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section class="section-py" style="background:var(--warm-white)">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 reveal">
+      <div>
+        <div class="section-label">Trending Now</div>
+        <h2 class="section-title">Bestsellers</h2>
+      </div>
+      <a href="#" class="btn-outline-custom d-none d-md-flex" style="padding:10px 22px;font-size:0.82rem">
+        View All <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+
+      <!-- Product 1 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80" alt="White Tee"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Essentials</div>
+            <div class="product-name">Classic Oversized Tee</div>
+            <div class="product-price">
+              <span class="price-current">₹799</span>
+              <span class="price-old">₹1,199</span>
+              <span class="price-off">33% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">S</span>
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+              <span class="size-chip">XL</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=800&q=85" alt="Hoodie"/>
+            <span class="product-badge badge-hot">Hot</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Studio</div>
+            <div class="product-name">Premium Pullover Hoodie</div>
+            <div class="product-price">
+              <span class="price-current">₹1,899</span>
+              <span class="price-old">₹2,499</span>
+              <span class="price-off">24% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+              <span class="size-chip">XL</span>
+              <span class="size-chip">XXL</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500&q=80" alt="Shirt"/>
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Formals</div>
+            <div class="product-name">Linen Casual Shirt</div>
+            <div class="product-price">
+              <span class="price-current">₹1,299</span>
+              <span class="price-old">₹1,899</span>
+              <span class="price-off">32% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">S</span>
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80" alt="Graphic Tee"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Graphics</div>
+            <div class="product-name">Vintage Graphic Tee</div>
+            <div class="product-price">
+              <span class="price-current">₹699</span>
+              <span class="price-old">₹999</span>
+              <span class="price-off">30% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">XS</span>
+              <span class="size-chip">S</span>
+              <span class="size-chip">M</span>
+              <span class="size-chip">L</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="section-py">
+  <div class="container">
+    <div class="offer-banner reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <div class="offer-eyebrow"><i class="fa-solid fa-fire me-2"></i>Limited Time Offer</div>
+          <h2 class="offer-title mt-2">
+            Summer Sale<br><em>Up to 50% Off</em>
+          </h2>
+          <p class="offer-text mt-3">Our biggest sale of the year is here. Premium hoodies, shirts, and tees at prices you won't believe. Don't miss out — limited stock!</p>
+          <div class="countdown" id="countdown">
+            <div class="count-box"><div class="count-num" id="hours">08</div><div class="count-label">Hours</div></div>
+            <div class="count-box"><div class="count-num" id="minutes">42</div><div class="count-label">Mins</div></div>
+            <div class="count-box"><div class="count-num" id="seconds">00</div><div class="count-label">Secs</div></div>
+          </div>
+          <a href="#" class="btn-primary-custom mt-4" style="background:var(--accent);border-color:var(--accent)">
+            Grab the Deal <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="col-lg-6 d-none d-lg-block">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&q=80" class="offer-img" alt="Sale models"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section-py" style="background:var(--warm-white)">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Why Thredz?</div>
+      <h2 class="section-title">Made for <em style="font-style:italic;color:var(--accent)">India</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-shirt"></i></div>
+          <div class="feature-title">Premium Fabric</div>
+          <p class="feature-text">100% breathable cotton blends, perfect for India's climate — from Delhi winters to Mumbai monsoons.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div class="feature-title">Pan-India Delivery</div>
+          <p class="feature-text">Fast shipping to 27,000+ pin codes. Express delivery available in major cities within 24 hours.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-arrow-rotate-left"></i></div>
+          <div class="feature-title">Easy Returns</div>
+          <p class="feature-text">Not happy with your order? Return or exchange within 30 days — no questions, no hassle.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+          <div class="feature-title">Secure Payments</div>
+          <p class="feature-text">UPI, cards, wallets & COD. All payments encrypted with bank-grade security for your peace of mind.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-py">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Customer Love</div>
+      <h2 class="section-title">What India <em style="font-style:italic;color:var(--accent)">is Saying</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testimonial-text">"Best oversized tee I've bought online. The fabric quality is incredible and it arrived in just 2 days to Hyderabad!"</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" class="avatar" alt="Reviewer"/>
+            <div>
+              <div class="reviewer-name">Arjun Mehta</div>
+              <div class="reviewer-loc"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Hyderabad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testimonial-text">"Ordered a hoodie during their sale and I'm obsessed. Super soft, great fit, and the packaging was so premium. Ordering again!"</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" class="avatar" alt="Reviewer"/>
+            <div>
+              <div class="reviewer-name">Priya Sharma</div>
+              <div class="reviewer-loc"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card reveal">
+          <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div>
+          <p class="testimonial-text">"Great linen shirt for the summer. Very breathable fabric, exactly what I needed. COD option made it so easy to order."</p>
+          <div class="d-flex align-items-center">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" class="avatar" alt="Reviewer"/>
+            <div>
+              <div class="reviewer-name">Rahul Verma</div>
+              <div class="reviewer-loc"><i class="fa-solid fa-location-dot me-1" style="color:var(--accent)"></i>Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section-py" style="background:var(--warm-white)">
+  <div class="container">
+    <div class="newsletter-wrap reveal">
+      <div class="section-label">Stay In the Loop</div>
+      <h2 class="section-title mt-2">Get Early Access to <em style="font-style:italic;color:var(--accent)">Drops & Deals</em></h2>
+      <p class="mt-3" style="color:var(--muted);font-size:0.95rem">Subscribe and get 10% off your first order. No spam, just style.</p>
+      <div class="newsletter-input-group">
+        <input type="email" placeholder="Enter your email address…"/>
+        <button>Subscribe <i class="fa-solid fa-arrow-right ms-1"></i></button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:14px">
+        <i class="fa-solid fa-lock me-1"></i> We respect your privacy. Unsubscribe at any time.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS TICKER -->
+<div style="background:var(--accent);padding:12px 0;overflow:hidden;white-space:nowrap;">
+  <div class="ticker-track" style="display:inline-flex;gap:60px;animation:ticker 22s linear infinite;">
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-star me-2"></i>New Arrivals Every Week</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-truck me-2"></i>Free Shipping Above ₹999</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-rotate-left me-2"></i>30-Day Easy Returns</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-indian-rupee-sign me-2"></i>COD Available Nationwide</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-star me-2"></i>New Arrivals Every Week</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-truck me-2"></i>Free Shipping Above ₹999</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-rotate-left me-2"></i>30-Day Easy Returns</span>
+    <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#fff;text-transform:uppercase;"><i class="fa-solid fa-indian-rupee-sign me-2"></i>COD Available Nationwide</span>
+  </div>
+</div>
+
+<!-- SHOP BY OCCASION -->
+<section class="section-py">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">Find Your Fit</div>
+      <h2 class="section-title">Shop by <em style="font-style:italic;color:var(--accent)">Occasion</em></h2>
+    </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="occ-label">Office</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-music"></i></div>
+          <div class="occ-label">Party</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-person-running"></i></div>
+          <div class="occ-label">Active</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <div class="occ-label">Casual</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-plane"></i></div>
+          <div class="occ-label">Travel</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="occasion-pill reveal">
+          <div class="occ-icon"><i class="fa-solid fa-heart"></i></div>
+          <div class="occ-label">Date Night</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM / LOOKBOOK GRID -->
+<section class="section-py" style="background:var(--warm-white)">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <div class="section-label">@thredz.india</div>
+      <h2 class="section-title">Style <em style="font-style:italic;color:var(--accent)">Lookbook</em></h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin-top:10px">Tag us for a chance to be featured. Real people, real style.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Look 1"/>
+          <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&q=80" alt="Look 2"/>
+          <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal">
+          <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=400&q=80" alt="Look 3"/>
+          <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80" alt="Look 4"/>
+          <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Look 5"/>
+          <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="insta-card reveal" style="display:flex;align-items:center;justify-content:center;background:var(--blush);border-radius:12px;min-height:160px;text-decoration:none;flex-direction:column;gap:8px;">
+          <i class="fa-brands fa-instagram" style="font-size:2rem;color:var(--accent)"></i>
+          <span style="font-size:0.8rem;font-weight:600;color:var(--charcoal);letter-spacing:0.05em;">Follow Us</span>
+          <span style="font-size:0.72rem;color:var(--muted)">@thredz.india</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE GUIDE CTA BANNER -->
+<section class="section-py">
+  <div class="container">
+    <div class="size-guide-banner reveal">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-2 text-center">
+          <div style="font-size:4rem;line-height:1;">📏</div>
+        </div>
+        <div class="col-lg-7">
+          <div class="section-label mb-1">Never Guess Again</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--charcoal)">Find Your Perfect Fit with Our Size Guide</h3>
+          <p style="color:var(--muted);margin-top:8px;font-size:0.92rem;">From S to 3XL — we have detailed measurements, model references, and fabric stretch info so every order fits perfectly.</p>
+        </div>
+        <div class="col-lg-3 text-lg-end">
+          <a href="#" class="btn-primary-custom">
+            View Size Guide <i class="fa-solid fa-ruler-horizontal ms-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENTLY VIEWED / MORE PRODUCTS -->
+<section class="section-py" style="background:var(--warm-white)">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-5 reveal">
+      <div>
+        <div class="section-label">Just Dropped</div>
+        <h2 class="section-title">New <em style="font-style:italic;color:var(--accent)">Arrivals</em></h2>
+      </div>
+      <a href="#" class="btn-outline-custom d-none d-md-flex" style="padding:10px 22px;font-size:0.82rem">
+        View All <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&q=80" alt="Polo"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Polo</div>
+            <div class="product-name">Cotton Polo T-Shirt</div>
+            <div class="product-price">
+              <span class="price-current">₹999</span>
+              <span class="price-old">₹1,499</span>
+              <span class="price-off">33% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">S</span><span class="size-chip">M</span><span class="size-chip">L</span><span class="size-chip">XL</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=500&q=80" alt="Zip Hoodie"/>
+            <span class="product-badge badge-hot">Hot</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Studio</div>
+            <div class="product-name">Zip-Up Fleece Hoodie</div>
+            <div class="product-price">
+              <span class="price-current">₹2,199</span>
+              <span class="price-old">₹2,999</span>
+              <span class="price-off">27% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">M</span><span class="size-chip">L</span><span class="size-chip">XL</span><span class="size-chip">XXL</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&q=80" alt="Formal Shirt"/>
+            <span class="product-badge badge-new">New</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Formals</div>
+            <div class="product-name">Slim Fit Oxford Shirt</div>
+            <div class="product-price">
+              <span class="price-current">₹1,499</span>
+              <span class="price-old">₹2,099</span>
+              <span class="price-off">29% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">S</span><span class="size-chip">M</span><span class="size-chip">L</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="product-card reveal">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=500&q=80" alt="Crew Neck"/>
+            <span class="product-badge badge-sale">Sale</span>
+            <div class="product-actions">
+              <button class="action-btn"><i class="fa-regular fa-heart"></i></button>
+              <button class="action-btn"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-brand">Thredz Essentials</div>
+            <div class="product-name">Crew Neck Sweatshirt</div>
+            <div class="product-price">
+              <span class="price-current">₹1,399</span>
+              <span class="price-old">₹1,999</span>
+              <span class="price-off">30% off</span>
+            </div>
+            <div class="size-chips">
+              <span class="size-chip">XS</span><span class="size-chip">S</span><span class="size-chip">M</span><span class="size-chip">L</span>
+            </div>
+            <button class="btn-add-cart"><i class="fa-solid fa-bag-shopping me-2"></i>Add to Bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / PAYMENT BAR -->
+<section style="background:var(--blush);padding:40px 0;">
+  <div class="container">
+    <div class="row align-items-center g-4 text-center reveal">
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved" style="font-size:1.6rem;color:var(--accent);margin-bottom:8px;display:block"></i>
+          <div style="font-weight:600;font-size:0.9rem;color:var(--charcoal)">100% Secure</div>
+          <div style="font-size:0.78rem;color:var(--muted)">SSL Encrypted Checkout</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <i class="fa-solid fa-indian-rupee-sign" style="font-size:1.6rem;color:var(--accent);margin-bottom:8px;display:block"></i>
+          <div style="font-weight:600;font-size:0.9rem;color:var(--charcoal)">All Payment Modes</div>
+          <div style="font-size:0.78rem;color:var(--muted)">UPI · Cards · Wallets · COD</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <i class="fa-solid fa-box-open" style="font-size:1.6rem;color:var(--accent);margin-bottom:8px;display:block"></i>
+          <div style="font-weight:600;font-size:0.9rem;color:var(--charcoal)">Premium Packaging</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Gift-ready, eco-friendly boxes</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item">
+          <i class="fa-solid fa-headset" style="font-size:1.6rem;color:var(--accent);margin-bottom:8px;display:block"></i>
+          <div style="font-weight:600;font-size:0.9rem;color:var(--charcoal)">24/7 Support</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Chat · Call · WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">THREDZ<span>.</span></div>
+        <p>Premium shirts, t-shirts and hoodies for the modern Indian. Crafted with care. Delivered with love.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Shop</div>
+        <ul>
+          <li><a href="#">T-Shirts</a></li>
+          <li><a href="#">Shirts</a></li>
+          <li><a href="#">Hoodies</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Help</div>
+        <ul>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Company</div>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Affiliate</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <ul>
+          <li><a href="#"><i class="fa-solid fa-phone me-2" style="color:var(--accent)"></i>1800-123-4567</a></li>
+          <li><a href="#"><i class="fa-solid fa-envelope me-2" style="color:var(--accent)"></i>hello@thredz.in</a></li>
+          <li><a href="#"><i class="fa-brands fa-whatsapp me-2" style="color:var(--accent)"></i>WhatsApp Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Thredz. All rights reserved. Made with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> in India.</span>
+      <div class="payment-icons">
+        <span class="pay-icon">UPI</span>
+        <span class="pay-icon">Visa</span>
+        <span class="pay-icon">MC</span>
+        <span class="pay-icon">COD</span>
+        <span class="pay-icon">EMI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER-->
+<div class="cart-drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:800;">Your Bag</div>
+      <div style="font-size:0.78rem;color:var(--muted);" id="cartItemCount">3 items</div>
+    </div>
+    <button class="cart-close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <!-- Free shipping progress -->
+  <div class="ship-progress-wrap">
+    <div class="ship-progress-text">
+      <i class="fa-solid fa-truck-fast" style="color:var(--accent)"></i>
+      <span>Add <strong>₹301 more</strong> for FREE shipping!</span>
+    </div>
+    <div class="ship-bar-track"><div class="ship-bar-fill" style="width:70%"></div></div>
+  </div>
+
+  <div class="cart-items-wrap" id="cartItemsWrap">
+    <!-- Cart Item 1 -->
+    <div class="cart-item" id="ci-1">
+      <img src="https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=200&q=70" alt="Hoodie" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Studio</div>
+        <div class="cart-item-name">Premium Pullover Hoodie</div>
+        <div class="cart-item-meta">Midnight Black · Size L</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹1,899</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-1',-1)">−</button>
+            <span id="cq-ci-1">1</span>
+            <button onclick="cartQty('ci-1',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-1')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Cart Item 2 -->
+    <div class="cart-item" id="ci-2">
+      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&q=70" alt="Tee" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Essentials</div>
+        <div class="cart-item-name">Classic Oversized Tee</div>
+        <div class="cart-item-meta">White · Size M</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹799</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-2',-1)">−</button>
+            <span id="cq-ci-2">2</span>
+            <button onclick="cartQty('ci-2',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-2')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Cart Item 3 -->
+    <div class="cart-item" id="ci-3">
+      <img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=200&q=70" alt="Shirt" class="cart-item-img"/>
+      <div class="cart-item-info">
+        <div class="cart-item-brand">Thredz Formals</div>
+        <div class="cart-item-name">Linen Casual Shirt</div>
+        <div class="cart-item-meta">Sage Green · Size L</div>
+        <div class="cart-item-bottom">
+          <div class="cart-item-price">₹1,299</div>
+          <div class="cart-qty-mini">
+            <button onclick="cartQty('ci-3',-1)">−</button>
+            <span id="cq-ci-3">1</span>
+            <button onclick="cartQty('ci-3',1)">+</button>
+          </div>
+          <button class="cart-remove-btn" onclick="removeCartItem('ci-3')"><i class="fa-regular fa-trash-can"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon -->
+  <div class="coupon-row">
+    <input class="coupon-input" id="couponInput" type="text" placeholder="Enter coupon code…"/>
+    <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+  </div>
+  <div class="coupon-msg" id="couponMsg"></div>
+
+  <!-- Order Summary -->
+  <div class="cart-summary">
+    <div class="summary-row"><span>Subtotal (4 items)</span><span>₹3,997</span></div>
+    <div class="summary-row"><span>Discount (THREDZ15)</span><span id="discountRow" style="color:var(--green)">–</span></div>
+    <div class="summary-row"><span>Delivery</span><span style="color:var(--green)">FREE</span></div>
+    <div class="summary-row total-row"><span>Total</span><span id="cartTotal">₹3,997</span></div>
+    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:16px;">Inclusive of all taxes · Prices in INR</div>
+    <button class="checkout-btn">
+      <i class="fa-solid fa-lock me-2"></i>Proceed to Checkout
+    </button>
+    <button class="continue-btn" onclick="closeCart()">Continue Shopping</button>
+
+    <!-- Payment icons -->
+    <div class="cart-pay-icons">
+      <span>We accept:</span>
+      <i class="fa-brands fa-cc-visa" title="Visa"></i>
+      <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+      <i class="fa-brands fa-google-pay" title="Google Pay"></i>
+      <i class="fa-brands fa-apple-pay" title="Apple Pay"></i>
+      <span class="pay-chip">UPI</span>
+      <span class="pay-chip">COD</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Countdown timer
+  let totalSeconds = 8 * 3600 + 42 * 60;
+  function updateCountdown() {
+    const h = Math.floor(totalSeconds / 3600);
+    const m = Math.floor((totalSeconds % 3600) / 60);
+    const s = totalSeconds % 60;
+    document.getElementById('hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+    if (totalSeconds > 0) totalSeconds--;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Add to cart animation
+  document.querySelectorAll('.btn-add-cart').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const orig = this.innerHTML;
+      this.innerHTML = '<i class="fa-solid fa-check me-2"></i>Added!';
+      this.style.background = '#4caf50';
+      setTimeout(() => {
+        this.innerHTML = orig;
+        this.style.background = '';
+      }, 1500);
+    });
+  });
+</script>
+</body>
+</html>
